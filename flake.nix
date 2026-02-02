@@ -26,6 +26,11 @@
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -38,6 +43,7 @@
       sops-nix,
       copyparty,
       nvf,
+      spicetify-nix,
       ...
     }:
     let
@@ -67,9 +73,11 @@
             system = "x86_64-linux";
             config.allowUnfree = true;
           };
+          inputs = { inherit spicetify-nix; };
         };
         modules = [
           nvf.homeManagerModules.default
+          spicetify-nix.homeManagerModules.default
           ./home
         ];
       };

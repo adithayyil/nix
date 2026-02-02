@@ -3,12 +3,14 @@
   pkgs,
   pkgs-stable,
   lib,
+  inputs,
   ...
 }:
 
 let
   davinci = import ../pkgs/davinci-resolve { inherit pkgs pkgs-stable; };
   vesktop = import ../pkgs/vesktop { inherit pkgs; };
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
 in
 {
   imports = [
@@ -25,6 +27,16 @@ in
     ./programs/kanshi.nix
     ./shell/bash.nix
   ];
+
+  programs.spicetify = {
+    enable = true;
+    enabledExtensions = with spicePkgs.extensions; [
+      adblock
+      hidePodcasts
+    ];
+    theme = spicePkgs.themes.catppuccin;
+    colorScheme = "latte";
+  };
 
   home.username = "adi";
   home.homeDirectory = "/home/adi";
@@ -70,7 +82,6 @@ in
 
     # media
     mpv
-    spotify
 
     # creative
     figma-linux
