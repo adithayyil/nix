@@ -25,7 +25,6 @@
         modules-right = [
           "tray"
           "network"
-          "bluetooth"
           "pulseaudio"
           "battery"
         ];
@@ -70,16 +69,6 @@
         tray = {
           icon-size = 15;
           spacing = 8;
-        };
-
-        bluetooth = {
-          format = "󰂯";
-          format-disabled = "󰂲";
-          format-connected = "󰂱 {num_connections}";
-          tooltip-format = "{controller_alias}\t{controller_address}";
-          tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{device_enumerate}";
-          tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
-          on-click = "kitty -e bluetoothctl";
         };
 
         battery = {
@@ -216,17 +205,10 @@
           color: #4c4f69;
       }
       #tray,
-      #bluetooth,
       #pulseaudio,
       #network,
       #battery {
           padding: 0 6px;
-          color: #4c4f69;
-      }
-      #bluetooth.disabled {
-          color: #6c6f85;
-      }
-      #bluetooth.connected {
           color: #4c4f69;
       }
       #network.disconnected {

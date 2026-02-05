@@ -11,8 +11,6 @@
     pulse.enable = true;
   };
 
-  hardware.bluetooth.enable = true;
-
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend";
     HandleLidSwitchExternalPower = "suspend";
