@@ -45,66 +45,69 @@ in
 
   home.stateVersion = "25.05";
 
-  home.packages = (with pkgs; [
-    # dev
-    rustc
-    cargo
-    rust-analyzer
-    rustfmt
-    gcc
-    rustlings
-    sqlitebrowser
-    typst
+  home.packages =
+    (with pkgs; [
+      # dev
+      rustc
+      cargo
+      rust-analyzer
+      rustfmt
+      gcc
+      rustlings
+      typst
+      bruno
 
-    # cli
-    wget
-    btop
-    just
-    jq
+      # cli
+      wget
+      btop
+      just
+      jq
 
-    # AI
-    claude-code
-    github-copilot-cli
+      # AI
+      claude-code
+      github-copilot-cli
 
-    # nix tools
-    nixfmt-rfc-style
-    deploy-rs
+      # nix tools
+      nixfmt
+      nixfmt-tree
+      deploy-rs
 
-    # python tools
-    uv
+      # python tools
+      uv
 
-    # productivity
-    joplin-desktop
-    anki
+      # productivity
+      joplin-desktop
+      anki
 
-    # communication
-    signal-desktop
+      # communication
+      signal-desktop
 
-    # media
-    mpv
+      # media
+      mpv
 
-    # creative
-    figma-linux
-    obs-studio
+      # creative
+      figma-linux
+      obs-studio
 
-    # gaming
-    lumafly
+      # gaming
+      lumafly
 
-    # utils
-    localsend
-    qbittorrent
+      # utils
+      localsend
+      qbittorrent
 
-    # wl utilities
-    brightnessctl
-    wl-clipboard
-    hyprshot
-    swaylock-effects
-    waybar
-    pulseaudio
-  ]) ++ [
-    vesktop
-    davinci
-  ];
+      # wl utilities
+      brightnessctl
+      wl-clipboard
+      hyprshot
+      swaylock-effects
+      waybar
+      pulseaudio
+    ])
+    ++ [
+      vesktop
+      davinci
+    ];
 
   xdg.enable = true;
 
