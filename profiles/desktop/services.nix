@@ -18,4 +18,16 @@
   };
 
   services.xserver.enable = false;
+
+  services.syncthing = {
+    enable = true;
+    user = "adi";
+    dataDir = "/home/adi";
+    openDefaultPorts = true;
+    settings.folders = {
+      music = {
+        path = "/home/adi/music";
+      };
+    };
+  };
 }
