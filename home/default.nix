@@ -10,7 +10,7 @@
 let
   davinci = import ../pkgs/davinci-resolve { inherit pkgs pkgs-stable; };
   vesktop = import ../pkgs/vesktop { inherit pkgs; };
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   imports = [
@@ -62,7 +62,6 @@ in
       btop
       just
       jq
-      nb
 
       # AI
       claude-code
@@ -77,7 +76,7 @@ in
       uv
 
       # productivity
-      joplin-desktop
+      nb
       anki
 
       # communication
