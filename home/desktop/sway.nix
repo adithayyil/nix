@@ -154,10 +154,6 @@ in
         { command = "mako"; }
         { command = "waybar"; }
         { command = "swayidle"; }
-        { command = "swaymsg 'workspace number 1; exec ${terminal}'"; }
-        { command = "swaymsg 'workspace number 2; exec codium'"; }
-        { command = "swaymsg 'workspace number 3; exec firefox'"; }
-        { command = "swaymsg 'workspace number 4; exec vesktop'"; }
       ];
     };
 
