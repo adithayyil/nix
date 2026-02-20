@@ -62,6 +62,7 @@ in
       btop
       just
       jq
+      nb
 
       # AI
       claude-code
@@ -84,6 +85,7 @@ in
 
       # media
       mpv
+      nicotine-plus
 
       # creative
       figma-linux
@@ -95,6 +97,8 @@ in
       # utils
       localsend
       qbittorrent
+      android-tools
+      universal-android-debloater
 
       # wl utilities
       brightnessctl
@@ -114,5 +118,6 @@ in
   home.sessionVariables = {
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
     NIXOS_OZONE_WL = "1";
+    EDITOR = "nvim";
   };
 }
