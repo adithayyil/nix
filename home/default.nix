@@ -62,6 +62,7 @@ in
       btop
       just
       jq
+      gnupg
 
       # AI
       claude-code
@@ -81,6 +82,7 @@ in
 
       # communication
       signal-desktop
+      thunderbird
 
       # media
       mpv
@@ -106,6 +108,7 @@ in
       swaylock-effects
       waybar
       pulseaudio
+      libnotify
     ])
     ++ [
       vesktop
