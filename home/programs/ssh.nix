@@ -22,6 +22,10 @@
       "github.com" = {
         identityFile = "~/.ssh/github";
       };
+
+      "codeberg.org" = {
+        identityFile = "~/.ssh/git";
+      };
     };
   };
 }
