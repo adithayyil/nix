@@ -11,7 +11,10 @@
     settings = {
       user.name = "adithayyil";
       user.email = "adithayyil@proton.me";
+      user.signingkey = "FD32E78CD59AD4ED";
       init.defaultBranch = "main";
+      commit.gpgsign = true;
+      tag.gpgsign = true;
       url."git@github.com:".insteadOf = "https://github.com/";
     };
   };
