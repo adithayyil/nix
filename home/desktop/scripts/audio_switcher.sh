@@ -1,67 +1,40 @@
 #!/usr/bin/env bash
 
 notify() {
-    command -v notify-send &> /dev/null && notify-send "$@"
+    command -v notify-send &> /dev/null && notify-send "$@" || true
 }
 
-# Build sink list with ID|Display format
-sink_list=$(wpctl status | awk '/Sinks:/,/Sources:/' | grep -E "^\s+│\s+\*?\s*[0-9]+\." | sed -E 's/^\s+│\s+//; s/\s+\[vol:.*\]$//' | while read -r line; do
-    # Check for active marker
-    if echo "$line" | grep -q "^\*"; then
-        # Remove asterisk and ID
-        sink_id=$(echo "$line" | grep -oP '\d+' | head -1)
-        raw_name=$(echo "$line" | sed -E 's/^\*\s*[0-9]+\.\s+//')
+# Get list of all sink IDs
+sinks=($(wpctl status | awk '/Sinks:/,/Sources:/' | grep -E "^\s+│\s+\*?\s*[0-9]+\." | grep -oP '^\s+│\s+\*?\s*\K\d+'))
 
-        # Clean up the name
-        clean_name=$(echo "$raw_name" | sed -E '
-            s/Family 17h\/19h\/1ah HD Audio Controller/Internal Audio/;
-            s/Renoir\/Cezanne HDMI\/DP Audio Controller//;
-            s/HDMI \/ DisplayPort ([0-9]+) Output/HDMI \1/;
-            s/Analog Stereo/Stereo/;
-            s/USB Audio/USB/;
-            s/Speaker$//;
-        ' | xargs)
+[ ${#sinks[@]} -eq 0 ] && { notify "Audio Switcher" "No sinks found"; exit 1; }
 
-        echo "$sink_id|[*] $clean_name"
-    else
-        # Remove ID
-        sink_id=$(echo "$line" | grep -oP '^\d+')
-        raw_name=$(echo "$line" | sed -E 's/^[0-9]+\.\s+//')
+# Get current active sink ID
+current=$(wpctl status | awk '/Sinks:/,/Sources:/' | grep -E "^\s+│\s+\*\s*[0-9]+\." | grep -oP '^\s+│\s+\*\s*\K\d+')
 
-        # Clean up the name
-        clean_name=$(echo "$raw_name" | sed -E '
-            s/Family 17h\/19h\/1ah HD Audio Controller/Internal Audio/;
-            s/Renoir\/Cezanne HDMI\/DP Audio Controller//;
-            s/HDMI \/ DisplayPort ([0-9]+) Output/HDMI \1/;
-            s/Analog Stereo/Stereo/;
-            s/USB Audio/USB/;
-            s/Speaker$//;
-        ' | xargs)
-
-        echo "$sink_id|    $clean_name"
+# Find next sink in the cycle
+next_sink=""
+for i in "${!sinks[@]}"; do
+    if [ "${sinks[$i]}" = "$current" ]; then
+        # Get next index (wrap around to 0 if at end)
+        next_idx=$(( (i + 1) % ${#sinks[@]} ))
+        next_sink="${sinks[$next_idx]}"
+        break
     fi
-done)
+done
 
-[ -z "$sink_list" ] && { notify "Audio Switcher" "No sinks found"; exit 1; }
+# If current not found, use first sink
+[ -z "$next_sink" ] && next_sink="${sinks[0]}"
 
-# Show only display names in fuzzel
-selected=$(echo "$sink_list" | cut -d'|' -f2 | fuzzel --dmenu --prompt "Audio: " --width 35 --line-height 18 --inner-pad 8)
+# Switch to next sink
+wpctl set-default "$next_sink"
 
-[ -z "$selected" ] && exit 0
+# Move all active streams to new sink
+pactl list short sink-inputs | awk '{print $1}' | while read -r input_id; do
+    pactl move-sink-input "$input_id" "$next_sink" 2>/dev/null
+done
 
-# Get the ID from the original list
-sink_id=$(echo "$sink_list" | grep -F "|$selected" | cut -d'|' -f1)
+# Get sink name for notification
+sink_name=$(wpctl status | awk '/Sinks:/,/Sources:/' | grep -E "^\s+│\s+\*?\s*${next_sink}\." | sed -E 's/^\s+│\s+\*?\s*[0-9]+\.\s+//' | sed 's/\s\+\[vol:.*\]$//')
 
-if [ -n "$sink_id" ]; then
-    wpctl set-default "$sink_id"
-
-    pactl list short sink-inputs | awk '{print $1}' | while read -r input_id; do
-        pactl move-sink-input "$input_id" "$sink_id" 2>/dev/null
-    done
-
-    clean=$(echo "$selected" | sed -E 's/^\[\*\]\s*//; s/^\s+//')
-    notify "Audio Output" "$clean"
-else
-    notify "Audio Switcher" "Failed to switch"
-    exit 1
-fi
+notify "Audio Output" "$sink_name"
