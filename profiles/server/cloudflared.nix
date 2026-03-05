@@ -9,9 +9,9 @@
         default = "http_status:404";
 
         ingress = {
-          "vault.mangoo.site" = "http://localhost:80";
-          "store.mangoo.site" = "http://localhost:8080";
-          "monitor.mangoo.site" = "http://localhost:3001";
+          "vault.adithayyil.com" = "http://localhost:80";
+          "store.adithayyil.com" = "http://localhost:8080";
+          "monitor.adithayyil.com" = "http://localhost:3001";
         };
       };
     };
