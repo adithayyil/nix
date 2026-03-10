@@ -77,7 +77,6 @@ in
       uv
 
       # productivity
-      nb
       anki
 
       # communication
