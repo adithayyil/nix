@@ -18,4 +18,11 @@
       url."git@github.com:".insteadOf = "https://github.com/";
     };
   };
+
+  programs.gpg.enable = true;
+
+  services.gpg-agent = {
+    enable = true;
+    pinentry.package = pkgs.pinentry-curses;
+  };
 }
