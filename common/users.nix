@@ -11,6 +11,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "input"
     ];
     packages = with pkgs; [
     ];
