@@ -77,7 +77,6 @@ in
 
       # productivity
       anki
-      voxtype-onnx
 
       # communication
       signal-desktop

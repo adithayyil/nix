@@ -149,8 +149,7 @@ in
 
         "${mod}+Shift+a" = "exec ${config.home.homeDirectory}/.config/sway/audio_switcher.sh";
 
-        "${mod}+v" = "exec voxtype record start";
-        "--release ${mod}+v" = "exec voxtype record stop";
+        # "XF86WakeUp" = "exec stt toggle";
       };
 
       startup = [
