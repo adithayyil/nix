@@ -34,8 +34,8 @@ in
       adblock
       hidePodcasts
     ];
-    theme = spicePkgs.themes.catppuccin;
-    colorScheme = "latte";
+    theme = spicePkgs.themes.comfy;
+    colorScheme = "rose-pine-dawn";
   };
 
   home.username = "adi";

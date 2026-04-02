@@ -11,12 +11,12 @@ let
   menu = "fuzzel";
 
   colors = {
-    base = "#eff1f5";
-    text = "#4c4f69";
-    lavender = "#7287fd";
-    overlay0 = "#9ca0b0";
-    rosewater = "#dc8a78";
-    peach = "#fe640b";
+    base = "#faf4ed";
+    text = "#575279";
+    accent = "#907aa9";
+    muted = "#9893a5";
+    rose = "#d7827e";
+    gold = "#ea9d34";
   };
 in
 {
@@ -63,32 +63,32 @@ in
 
       colors = {
         focused = {
-          border = colors.lavender;
+          border = colors.accent;
           background = colors.base;
           text = colors.text;
-          indicator = colors.lavender;
-          childBorder = colors.lavender;
+          indicator = colors.accent;
+          childBorder = colors.accent;
         };
         focusedInactive = {
-          border = colors.overlay0;
+          border = colors.muted;
           background = colors.base;
           text = colors.text;
-          indicator = colors.overlay0;
-          childBorder = colors.overlay0;
+          indicator = colors.muted;
+          childBorder = colors.muted;
         };
         unfocused = {
-          border = colors.overlay0;
+          border = colors.muted;
           background = colors.base;
           text = colors.text;
-          indicator = colors.overlay0;
-          childBorder = colors.overlay0;
+          indicator = colors.muted;
+          childBorder = colors.muted;
         };
         urgent = {
-          border = colors.peach;
+          border = colors.gold;
           background = colors.base;
-          text = colors.peach;
-          indicator = colors.overlay0;
-          childBorder = colors.peach;
+          text = colors.gold;
+          indicator = colors.muted;
+          childBorder = colors.gold;
         };
       };
 

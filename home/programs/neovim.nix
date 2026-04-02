@@ -10,8 +10,8 @@
 
       theme = {
         enable = true;
-        name = "catppuccin";
-        style = "latte";
+        name = "rose-pine";
+        style = "dawn";
       };
 
       lsp = {

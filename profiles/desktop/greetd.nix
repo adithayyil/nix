@@ -10,7 +10,7 @@
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --theme border=#8839ef;text=#4c4f69;prompt=#8839ef;time=#6c6f85;action=#8839ef;button=#4c4f69;container=#eff1f5;input=#e6e9ef;background=#eff1f5 --cmd sway";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --theme border=#907aa9;text=#575279;prompt=#907aa9;time=#797593;action=#907aa9;button=#575279;container=#faf4ed;input=#fffaf3;background=#faf4ed --cmd sway";
         user = "greeter";
       };
     };

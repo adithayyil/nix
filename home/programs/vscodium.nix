@@ -16,8 +16,7 @@
         golang.go
         jnoortheen.nix-ide
 
-        catppuccin.catppuccin-vsc
-        catppuccin.catppuccin-vsc-icons
+        mvllow.rose-pine
       ];
 
       userSettings = {
@@ -29,8 +28,7 @@
         "editor.renderWhitespace" = "selection";
 
         "workbench.startupEditor" = "none";
-        "workbench.colorTheme" = "Catppuccin Latte";
-        "workbench.iconTheme" = "catppuccin-latte";
+        "workbench.colorTheme" = "Rosé Pine Dawn";
 
         "terminal.integrated.fontFamily" = "'CommitMono'";
         "terminal.integrated.fontSize" = 13;

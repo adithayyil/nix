@@ -47,27 +47,27 @@
       set-option -g status-position top
       set-option -g status-justify centre
 
-      set-option -g status-style "bg=#eff1f5,fg=#4c4f69"
+      set-option -g status-style "bg=#faf4ed,fg=#575279"
 
-      set-window-option -g window-status-style "fg=#4c4f69,bg=#eff1f5"
-      set-window-option -g window-status-current-style "fg=#eff1f5,bg=#7287fd,bold"
+      set-window-option -g window-status-style "fg=#575279,bg=#faf4ed"
+      set-window-option -g window-status-current-style "fg=#faf4ed,bg=#907aa9,bold"
 
-      set-option -g pane-border-style "fg=#9ca0b0"
-      set-option -g pane-active-border-style "fg=#9ca0b0"
+      set-option -g pane-border-style "fg=#9893a5"
+      set-option -g pane-active-border-style "fg=#9893a5"
       set-option -g pane-border-lines heavy
 
-      set-option -g message-style "bg=#7287fd,fg=#eff1f5"
-      set-option -g message-command-style "bg=#7287fd,fg=#eff1f5"
+      set-option -g message-style "bg=#907aa9,fg=#faf4ed"
+      set-option -g message-command-style "bg=#907aa9,fg=#faf4ed"
 
-      set-option -g status-left "#[fg=#eff1f5,bg=#7287fd,bold] #S #[fg=#7287fd,bg=#eff1f5]"
-      set-option -g status-right "#[fg=#7287fd,bg=#eff1f5]#[fg=#eff1f5,bg=#7287fd] #H "
+      set-option -g status-left "#[fg=#faf4ed,bg=#907aa9,bold] #S #[fg=#907aa9,bg=#faf4ed]"
+      set-option -g status-right "#[fg=#907aa9,bg=#faf4ed]#[fg=#faf4ed,bg=#907aa9] #H "
       set-option -g status-left-length 20
       set-option -g status-right-length 50
 
       set-window-option -g window-status-format " #I:#W "
       set-window-option -g window-status-current-format " #I:#W "
 
-      set-window-option -g mode-style "bg=#7287fd,fg=#eff1f5"
+      set-window-option -g mode-style "bg=#907aa9,fg=#faf4ed"
     '';
   };
 }

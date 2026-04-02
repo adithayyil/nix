@@ -5,36 +5,36 @@
     enable = true;
     package = pkgs.swaylock-effects;
     settings = {
-      color = "eff1f5";
+      color = "faf4ed";
 
       clock = true;
       timestr = "%H:%M";
       datestr = "%a, %d %b";
 
-      ring-color = "9ca0b0";
-      ring-ver-color = "7287fd";
-      ring-wrong-color = "d20f39";
-      ring-clear-color = "fe640b";
+      ring-color = "9893a5";
+      ring-ver-color = "907aa9";
+      ring-wrong-color = "b4637a";
+      ring-clear-color = "ea9d34";
 
-      inside-color = "eff1f5";
-      inside-ver-color = "7287fd";
-      inside-wrong-color = "d20f39";
-      inside-clear-color = "eff1f5";
+      inside-color = "faf4ed";
+      inside-ver-color = "907aa9";
+      inside-wrong-color = "b4637a";
+      inside-clear-color = "faf4ed";
 
-      line-color = "eff1f5";
-      line-ver-color = "eff1f5";
-      line-wrong-color = "eff1f5";
-      line-clear-color = "eff1f5";
+      line-color = "faf4ed";
+      line-ver-color = "faf4ed";
+      line-wrong-color = "faf4ed";
+      line-clear-color = "faf4ed";
 
-      text-color = "4c4f69";
-      text-ver-color = "4c4f69";
-      text-wrong-color = "4c4f69";
-      text-clear-color = "4c4f69";
+      text-color = "575279";
+      text-ver-color = "575279";
+      text-wrong-color = "575279";
+      text-clear-color = "575279";
 
-      key-hl-color = "7287fd";
-      bs-hl-color = "d20f39";
+      key-hl-color = "907aa9";
+      bs-hl-color = "b4637a";
 
-      separator-color = "9ca0b0";
+      separator-color = "9893a5";
 
       indicator-radius = 100;
       indicator-thickness = 10;

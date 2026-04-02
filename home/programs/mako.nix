@@ -5,10 +5,10 @@
     enable = true;
 
     settings = {
-      background-color = "#eff1f5";
-      text-color = "#4c4f69";
-      border-color = "#7287fd";
-      progress-color = "over #9ca0b0";
+      background-color = "#faf4ed";
+      text-color = "#575279";
+      border-color = "#907aa9";
+      progress-color = "over #9893a5";
 
       anchor = "top-right";
       width = 350;
@@ -29,19 +29,19 @@
       group-by = "app-name";
 
       "urgency=low" = {
-        border-color = "#9ca0b0";
+        border-color = "#9893a5";
         default-timeout = 3000;
       };
 
       "urgency=normal" = {
-        border-color = "#7287fd";
+        border-color = "#907aa9";
         default-timeout = 5000;
       };
 
       "urgency=critical" = {
-        border-color = "#d20f39";
-        background-color = "#d20f39";
-        text-color = "#eff1f5";
+        border-color = "#b4637a";
+        background-color = "#b4637a";
+        text-color = "#faf4ed";
         default-timeout = 0;
       };
     };
