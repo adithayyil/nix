@@ -34,7 +34,8 @@
           all-outputs = true;
           format = "{icon}";
           format-icons = {
-            default = "●";
+            focused = "●";
+            default = "○";
           };
         };
 
@@ -175,9 +176,11 @@
       }
       #workspaces button.focused,
       #workspaces button.active {
-          background: #907aa9;
-          color: #faf4ed;
+          color: #907aa9;
           font-weight: 600;
+      }
+      #workspaces button.visible {
+          color: #907aa9;
       }
       #workspaces button.urgent {
           background: #b4637a;
