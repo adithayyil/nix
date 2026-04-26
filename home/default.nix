@@ -92,6 +92,7 @@ in
 
       # gaming
       lumafly
+      prismlauncher
 
       # utils
       localsend
