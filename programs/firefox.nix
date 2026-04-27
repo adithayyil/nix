@@ -21,7 +21,7 @@
 
       "privacy.donottrackheader.enabled" = true;
 
-      "media.peerconnection.enabled" = false;
+      "media.peerconnection.enabled" = true;
 
       "geo.enabled" = false;
 
