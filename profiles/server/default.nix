@@ -10,5 +10,6 @@
     ./copyparty.nix
     ./cloudflared.nix
     ./uptime-kuma.nix
+    ./nat.nix
   ];
 }
