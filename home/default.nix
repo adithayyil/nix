@@ -21,7 +21,7 @@ in
     ./programs/mako.nix
     ./programs/git.nix
     ./programs/ssh.nix
-    ./programs/vscodium.nix
+    ./programs/zed.nix
     ./programs/neovim.nix
     ./programs/zathura.nix
     ./programs/kanshi.nix
