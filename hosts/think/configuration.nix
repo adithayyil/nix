@@ -24,7 +24,7 @@
 
   environment.systemPackages = with pkgs; [
     sops
-    protonvpn-gui
+    proton-vpn
   ];
 
   networking.firewall = {
