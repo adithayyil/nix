@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, lib, ... }:
 
 {
   programs.nvf = {
@@ -18,6 +18,15 @@
         enable = true;
         formatOnSave = true;
         lspSignature.enable = true;
+        servers.clangd = {
+          enable = true;
+          cmd = lib.mkForce [
+            "${pkgs.clang-tools}/bin/clangd"
+            "--query-driver=**/arm-none-eabi-*"
+            "--background-index"
+            "--clang-tidy"
+          ];
+        };
       };
 
       languages = {
@@ -26,6 +35,7 @@
           enable = true;
           extensions.crates-nvim.enable = true;
         };
+        clang.enable = true;
         python.enable = true;
         bash.enable = true;
         markdown.enable = true;
