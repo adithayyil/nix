@@ -55,6 +55,21 @@
         ];
       }
       {
+        profile.name = "dell-p2722h";
+        profile.outputs = [
+          {
+            criteria = "Dell Inc. DELL P2722H 4RRZFP3";
+            mode = "1920x1080@60.000Hz";
+            position = "0,0";
+          }
+          {
+            criteria = "eDP-1";
+            mode = "1920x1080@60.001Hz";
+            position = "0,1080";
+          }
+        ];
+      }
+      {
         profile.name = "laptop";
         profile.outputs = [
           {
