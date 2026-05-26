@@ -89,6 +89,7 @@ in
       # creative
       figma-linux
       obs-studio
+      gimp
 
       # gaming
       lumafly
