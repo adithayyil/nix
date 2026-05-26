@@ -26,6 +26,11 @@
       "codeberg.org" = {
         identityFile = "~/.ssh/git";
       };
+
+      "git.uwaterloo.ca" = {
+        identityFile = "~/.ssh/git";
+        extraOptions.IdentitiesOnly = "yes";
+      };
     };
   };
 }
