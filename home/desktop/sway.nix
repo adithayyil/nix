@@ -44,6 +44,10 @@ in
         "type:touchpad" = {
           natural_scroll = "enabled";
         };
+        "type:keyboard" = {
+          repeat_delay = "200";
+          repeat_rate = "40";
+        };
       };
 
       window = {
