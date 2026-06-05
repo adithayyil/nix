@@ -76,22 +76,71 @@
         icons.enable = false;
         setupOpts = {
           options = {
-            section_separators = { left = ""; right = ""; };
-            component_separators = { left = ""; right = ""; };
+            section_separators = {
+              left = "";
+              right = "";
+            };
+            component_separators = {
+              left = "";
+              right = "";
+            };
             theme = {
               normal = {
-                a = { fg = "#faf4ed"; bg = "#907aa9"; gui = "bold"; };
-                b = { fg = "#575279"; bg = "#f2e9e1"; };
-                c = { fg = "#575279"; bg = "#fffaf3"; };
+                a = {
+                  fg = "#faf4ed";
+                  bg = "#907aa9";
+                  gui = "bold";
+                };
+                b = {
+                  fg = "#575279";
+                  bg = "#f2e9e1";
+                };
+                c = {
+                  fg = "#575279";
+                  bg = "#fffaf3";
+                };
               };
-              insert  = { a = { fg = "#faf4ed"; bg = "#907aa9"; gui = "bold"; }; };
-              visual  = { a = { fg = "#faf4ed"; bg = "#907aa9"; gui = "bold"; }; };
-              replace = { a = { fg = "#faf4ed"; bg = "#907aa9"; gui = "bold"; }; };
-              command = { a = { fg = "#faf4ed"; bg = "#907aa9"; gui = "bold"; }; };
+              insert = {
+                a = {
+                  fg = "#faf4ed";
+                  bg = "#907aa9";
+                  gui = "bold";
+                };
+              };
+              visual = {
+                a = {
+                  fg = "#faf4ed";
+                  bg = "#907aa9";
+                  gui = "bold";
+                };
+              };
+              replace = {
+                a = {
+                  fg = "#faf4ed";
+                  bg = "#907aa9";
+                  gui = "bold";
+                };
+              };
+              command = {
+                a = {
+                  fg = "#faf4ed";
+                  bg = "#907aa9";
+                  gui = "bold";
+                };
+              };
               inactive = {
-                a = { fg = "#797593"; bg = "#fffaf3"; };
-                b = { fg = "#797593"; bg = "#fffaf3"; };
-                c = { fg = "#797593"; bg = "#fffaf3"; };
+                a = {
+                  fg = "#797593";
+                  bg = "#fffaf3";
+                };
+                b = {
+                  fg = "#797593";
+                  bg = "#fffaf3";
+                };
+                c = {
+                  fg = "#797593";
+                  bg = "#fffaf3";
+                };
               };
             };
           };
