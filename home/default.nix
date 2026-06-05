@@ -15,7 +15,7 @@ in
 {
   imports = [
     ./desktop/sway.nix
-    ./programs/kitty.nix
+    ./programs/foot.nix
     ./programs/fuzzel.nix
     ./programs/tmux.nix
     ./programs/mako.nix

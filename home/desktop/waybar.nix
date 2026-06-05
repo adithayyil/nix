@@ -126,7 +126,7 @@
           tooltip-format-wifi = "{essid} ({signalStrength}%)\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}";
           tooltip-format-ethernet = "{ifname}\n󰩟 {ipaddr}\n󰓅 {gwaddr}";
           tooltip-format-disconnected = "Disconnected";
-          on-click = "kitty -e nmtui";
+          on-click = "foot -e nmtui";
           interval = 5;
         };
 

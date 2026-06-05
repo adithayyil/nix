@@ -7,7 +7,7 @@
 
 let
   mod = "Mod4";
-  terminal = "kitty";
+  terminal = "foot";
   menu = "fuzzel";
 
   colors = {
