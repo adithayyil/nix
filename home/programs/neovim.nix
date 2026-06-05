@@ -59,6 +59,11 @@
         nvim-cursorline.enable = true;
       };
 
+      terminal.toggleterm = {
+        enable = true;
+        lazygit.enable = true;
+      };
+
       git = {
         enable = true;
         gitsigns.enable = true;
