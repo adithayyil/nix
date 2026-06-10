@@ -169,7 +169,7 @@ in
   };
 
   home.file.".config/sway/audio_switcher.sh" = {
-    source = ./scripts/audio_switcher.sh;
+    source = ../../scripts/audio_switcher.sh;
     executable = true;
   };
 }
