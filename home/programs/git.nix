@@ -19,12 +19,16 @@
     };
   };
 
-  programs.gpg.enable = true;
+  programs.gpg = {
+    enable = true;
+    settings.pinentry-mode = "loopback";
+  };
 
   services.gpg-agent = {
     enable = true;
     pinentry.package = pkgs.pinentry-curses;
     defaultCacheTtl = 86400;
     maxCacheTtl = 86400;
+    extraConfig = "allow-loopback-pinentry";
   };
 }
