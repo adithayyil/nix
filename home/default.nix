@@ -87,6 +87,7 @@ in
       nicotine-plus
 
       # creative
+      art
       figma-linux
       obs-studio
       gimp
@@ -113,6 +114,9 @@ in
     ++ [
       vesktop
       davinci
+      (pkgs.writeShellScriptBin "ff-ext" (builtins.readFile ../scripts/ff-ext.sh))
+      (pkgs.writeShellScriptBin "audio-cycle" (builtins.readFile ../scripts/audio_switcher.sh))
+      (pkgs.writeShellScriptBin "xhci-reset" (builtins.readFile ../scripts/usb_reset.sh))
     ];
 
   xdg.enable = true;
