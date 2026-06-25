@@ -5,5 +5,6 @@
     ./graphics.nix
     ./power.nix
     ./services.nix
+    ./udev.nix
   ];
 }
