@@ -16,20 +16,12 @@ all: switch home
 test:
     sudo nixos-rebuild test --flake .
 
-# Check for errors
-check:
-    nixos-rebuild dry-build --flake .
-
 # Update flake inputs
 update:
     nix flake update
 
 # Update flake and rebuild both
 upgrade: update all
-
-# List generations
-generations:
-    nixos-rebuild list-generations
 
 # Rollback to previous
 rollback:
@@ -38,22 +30,6 @@ rollback:
 # Clean old generations (7 days)
 clean:
     sudo nix-collect-garbage --delete-older-than 7d
-
-# Clean everything
-clean-all:
-    sudo nix-collect-garbage -d
-
-# Show what would be cleaned
-gc-check:
-    nix-store --gc --print-dead
-
-# Optimize store
-optimize:
-    sudo nix-store --optimise
-
-# Show flake info
-info:
-    nix flake show
 
 # Check flake
 lint:
