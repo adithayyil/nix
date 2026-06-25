@@ -14,8 +14,6 @@
       "input"
       "plugdev"
     ];
-    packages = with pkgs; [
-    ];
   };
 
   users.groups.plugdev = { };
