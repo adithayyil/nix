@@ -1,40 +1,43 @@
 { config, pkgs, ... }:
 
+let
+  p = import ../palette.nix;
+in
 {
   programs.swaylock = {
     enable = true;
     package = pkgs.swaylock-effects;
     settings = {
-      color = "faf4ed";
+      color = p.base;
 
       clock = true;
       timestr = "%H:%M";
       datestr = "%a, %d %b";
 
-      ring-color = "9893a5";
-      ring-ver-color = "907aa9";
-      ring-wrong-color = "b4637a";
-      ring-clear-color = "ea9d34";
+      ring-color = p.muted;
+      ring-ver-color = p.iris;
+      ring-wrong-color = p.love;
+      ring-clear-color = p.gold;
 
-      inside-color = "faf4ed";
-      inside-ver-color = "907aa9";
-      inside-wrong-color = "b4637a";
-      inside-clear-color = "faf4ed";
+      inside-color = p.base;
+      inside-ver-color = p.iris;
+      inside-wrong-color = p.love;
+      inside-clear-color = p.base;
 
-      line-color = "faf4ed";
-      line-ver-color = "faf4ed";
-      line-wrong-color = "faf4ed";
-      line-clear-color = "faf4ed";
+      line-color = p.base;
+      line-ver-color = p.base;
+      line-wrong-color = p.base;
+      line-clear-color = p.base;
 
-      text-color = "575279";
-      text-ver-color = "575279";
-      text-wrong-color = "575279";
-      text-clear-color = "575279";
+      text-color = p.text;
+      text-ver-color = p.text;
+      text-wrong-color = p.text;
+      text-clear-color = p.text;
 
-      key-hl-color = "907aa9";
-      bs-hl-color = "b4637a";
+      key-hl-color = p.iris;
+      bs-hl-color = p.love;
 
-      separator-color = "9893a5";
+      separator-color = p.muted;
 
       indicator-radius = 100;
       indicator-thickness = 10;

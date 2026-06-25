@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  p = import ../palette.nix;
+in
 {
   programs.tmux = {
     enable = true;
@@ -64,27 +67,27 @@
       set-option -g status-position top
       set-option -g status-justify centre
 
-      set-option -g status-style "bg=#faf4ed,fg=#575279"
+      set-option -g status-style "bg=#${p.base},fg=#${p.text}"
 
-      set-window-option -g window-status-style "fg=#575279,bg=#faf4ed"
-      set-window-option -g window-status-current-style "fg=#faf4ed,bg=#907aa9,bold"
+      set-window-option -g window-status-style "fg=#${p.text},bg=#${p.base}"
+      set-window-option -g window-status-current-style "fg=#${p.base},bg=#${p.iris},bold"
 
-      set-option -g pane-border-style "fg=#9893a5"
-      set-option -g pane-active-border-style "fg=#9893a5"
+      set-option -g pane-border-style "fg=#${p.muted}"
+      set-option -g pane-active-border-style "fg=#${p.muted}"
       set-option -g pane-border-lines heavy
 
-      set-option -g message-style "bg=#907aa9,fg=#faf4ed"
-      set-option -g message-command-style "bg=#907aa9,fg=#faf4ed"
+      set-option -g message-style "bg=#${p.iris},fg=#${p.base}"
+      set-option -g message-command-style "bg=#${p.iris},fg=#${p.base}"
 
-      set-option -g status-left "#[fg=#faf4ed,bg=#907aa9,bold] #S #[fg=#907aa9,bg=#faf4ed]"
-      set-option -g status-right "#[fg=#907aa9,bg=#faf4ed]#[fg=#faf4ed,bg=#907aa9] #H "
+      set-option -g status-left "#[fg=#${p.base},bg=#${p.iris},bold] #S #[fg=#${p.iris},bg=#${p.base}]"
+      set-option -g status-right "#[fg=#${p.iris},bg=#${p.base}]#[fg=#${p.base},bg=#${p.iris}] #H "
       set-option -g status-left-length 20
       set-option -g status-right-length 50
 
       set-window-option -g window-status-format " #I:#W "
       set-window-option -g window-status-current-format " #I:#W "
 
-      set-window-option -g mode-style "bg=#907aa9,fg=#faf4ed"
+      set-window-option -g mode-style "bg=#${p.iris},fg=#${p.base}"
     '';
   };
 }

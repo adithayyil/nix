@@ -5,36 +5,39 @@
   ...
 }:
 
+let
+  p = import ../palette.nix;
+in
 {
   programs.zathura = {
     enable = true;
     options = {
-      default-bg = "#faf4ed";
-      default-fg = "#575279";
-      statusbar-fg = "#9893a5";
-      statusbar-bg = "#fffaf3";
-      inputbar-bg = "#6e6a86";
-      inputbar-fg = "#faf4ed";
-      notification-bg = "#6e6a86";
-      notification-fg = "#faf4ed";
-      notification-error-bg = "#6e6a86";
-      notification-error-fg = "#ea9d34";
-      notification-warning-bg = "#6e6a86";
-      notification-warning-fg = "#ea9d34";
+      default-bg = "#${p.base}";
+      default-fg = "#${p.text}";
+      statusbar-fg = "#${p.muted}";
+      statusbar-bg = "#${p.surface}";
+      inputbar-bg = "#${p.subtleMoon}";
+      inputbar-fg = "#${p.base}";
+      notification-bg = "#${p.subtleMoon}";
+      notification-fg = "#${p.base}";
+      notification-error-bg = "#${p.subtleMoon}";
+      notification-error-fg = "#${p.gold}";
+      notification-warning-bg = "#${p.subtleMoon}";
+      notification-warning-fg = "#${p.gold}";
       highlight-color = "rgba(180,99,122,0.5)";
       highlight-active-color = "rgba(215,130,126,0.5)";
-      completion-bg = "#6e6a86";
-      completion-fg = "#d7827e";
-      completion-highlight-fg = "#575279";
-      completion-highlight-bg = "#d7827e";
-      recolor-lightcolor = "#faf4ed";
-      recolor-darkcolor = "#575279";
+      completion-bg = "#${p.subtleMoon}";
+      completion-fg = "#${p.rose}";
+      completion-highlight-fg = "#${p.text}";
+      completion-highlight-bg = "#${p.rose}";
+      recolor-lightcolor = "#${p.base}";
+      recolor-darkcolor = "#${p.text}";
       recolor = false;
       recolor-keephue = false;
-      index-bg = "#faf4ed";
-      index-fg = "#575279";
-      index-active-bg = "#6e6a86";
-      index-active-fg = "#faf4ed";
+      index-bg = "#${p.base}";
+      index-fg = "#${p.text}";
+      index-active-bg = "#${p.subtleMoon}";
+      index-active-fg = "#${p.base}";
     };
   };
 }

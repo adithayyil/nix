@@ -10,13 +10,14 @@ let
   terminal = "foot";
   menu = "fuzzel";
 
+  p = import ../palette.nix;
   colors = {
-    base = "#faf4ed";
-    text = "#575279";
-    accent = "#907aa9";
-    muted = "#9893a5";
-    rose = "#d7827e";
-    gold = "#ea9d34";
+    base = "#${p.base}";
+    text = "#${p.text}";
+    accent = "#${p.iris}";
+    muted = "#${p.muted}";
+    rose = "#${p.rose}";
+    gold = "#${p.gold}";
   };
 in
 {

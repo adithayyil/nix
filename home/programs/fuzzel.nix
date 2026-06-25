@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  p = import ../palette.nix;
+in
 {
   programs.fuzzel = {
     enable = true;
@@ -17,17 +20,17 @@
       };
 
       colors = {
-        background = "faf4eddd";
-        text = "575279ff";
-        prompt = "797593ff";
-        placeholder = "9893a5ff";
-        input = "575279ff";
-        match = "907aa9ff";
-        selection = "dfdad9ff";
-        selection-text = "575279ff";
-        selection-match = "907aa9ff";
-        counter = "9893a5ff";
-        border = "907aa9ff";
+        background = "${p.base}dd";
+        text = "${p.text}ff";
+        prompt = "${p.subtle}ff";
+        placeholder = "${p.muted}ff";
+        input = "${p.text}ff";
+        match = "${p.iris}ff";
+        selection = "${p.highlightMed}ff";
+        selection-text = "${p.text}ff";
+        selection-match = "${p.iris}ff";
+        counter = "${p.muted}ff";
+        border = "${p.iris}ff";
       };
     };
   };

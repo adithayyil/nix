@@ -1,14 +1,17 @@
 { config, pkgs, ... }:
 
+let
+  p = import ../palette.nix;
+in
 {
   services.mako = {
     enable = true;
 
     settings = {
-      background-color = "#faf4ed";
-      text-color = "#575279";
-      border-color = "#907aa9";
-      progress-color = "over #9893a5";
+      background-color = "#${p.base}";
+      text-color = "#${p.text}";
+      border-color = "#${p.iris}";
+      progress-color = "over #${p.muted}";
 
       anchor = "top-right";
       width = 350;
@@ -29,19 +32,19 @@
       group-by = "app-name";
 
       "urgency=low" = {
-        border-color = "#9893a5";
+        border-color = "#${p.muted}";
         default-timeout = 3000;
       };
 
       "urgency=normal" = {
-        border-color = "#907aa9";
+        border-color = "#${p.iris}";
         default-timeout = 5000;
       };
 
       "urgency=critical" = {
-        border-color = "#b4637a";
-        background-color = "#b4637a";
-        text-color = "#faf4ed";
+        border-color = "#${p.love}";
+        background-color = "#${p.love}";
+        text-color = "#${p.base}";
         default-timeout = 0;
       };
     };

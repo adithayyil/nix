@@ -1,5 +1,8 @@
 { pkgs, lib, ... }:
 
+let
+  p = import ../palette.nix;
+in
 {
   programs.nvf = {
     enable = true;
@@ -87,59 +90,59 @@
             theme = {
               normal = {
                 a = {
-                  fg = "#faf4ed";
-                  bg = "#907aa9";
+                  fg = "#${p.base}";
+                  bg = "#${p.iris}";
                   gui = "bold";
                 };
                 b = {
-                  fg = "#575279";
-                  bg = "#f2e9e1";
+                  fg = "#${p.text}";
+                  bg = "#${p.overlay}";
                 };
                 c = {
-                  fg = "#575279";
-                  bg = "#fffaf3";
+                  fg = "#${p.text}";
+                  bg = "#${p.surface}";
                 };
               };
               insert = {
                 a = {
-                  fg = "#faf4ed";
-                  bg = "#907aa9";
+                  fg = "#${p.base}";
+                  bg = "#${p.iris}";
                   gui = "bold";
                 };
               };
               visual = {
                 a = {
-                  fg = "#faf4ed";
-                  bg = "#907aa9";
+                  fg = "#${p.base}";
+                  bg = "#${p.iris}";
                   gui = "bold";
                 };
               };
               replace = {
                 a = {
-                  fg = "#faf4ed";
-                  bg = "#907aa9";
+                  fg = "#${p.base}";
+                  bg = "#${p.iris}";
                   gui = "bold";
                 };
               };
               command = {
                 a = {
-                  fg = "#faf4ed";
-                  bg = "#907aa9";
+                  fg = "#${p.base}";
+                  bg = "#${p.iris}";
                   gui = "bold";
                 };
               };
               inactive = {
                 a = {
-                  fg = "#797593";
-                  bg = "#fffaf3";
+                  fg = "#${p.subtle}";
+                  bg = "#${p.surface}";
                 };
                 b = {
-                  fg = "#797593";
-                  bg = "#fffaf3";
+                  fg = "#${p.subtle}";
+                  bg = "#${p.surface}";
                 };
                 c = {
-                  fg = "#797593";
-                  bg = "#fffaf3";
+                  fg = "#${p.subtle}";
+                  bg = "#${p.surface}";
                 };
               };
             };

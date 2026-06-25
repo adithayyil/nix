@@ -1,31 +1,32 @@
 { ... }:
 
 let
+  p = import ../palette.nix;
   palette = {
     alpha = 1.0;
-    foreground = "575279";
-    background = "faf4ed";
-    selection-foreground = "575279";
-    selection-background = "dfdad9";
-    urls = "907aa9";
+    foreground = p.text;
+    background = p.base;
+    selection-foreground = p.text;
+    selection-background = p.highlightMed;
+    urls = p.iris;
 
-    regular0 = "f2e9e1";
-    regular1 = "b4637a";
-    regular2 = "286983";
-    regular3 = "ea9d34";
-    regular4 = "56949f";
-    regular5 = "907aa9";
-    regular6 = "d7827e";
-    regular7 = "575279";
+    regular0 = p.overlay;
+    regular1 = p.love;
+    regular2 = p.pine;
+    regular3 = p.gold;
+    regular4 = p.foam;
+    regular5 = p.iris;
+    regular6 = p.rose;
+    regular7 = p.text;
 
-    bright0 = "9893a5";
-    bright1 = "b4637a";
-    bright2 = "286983";
-    bright3 = "ea9d34";
-    bright4 = "56949f";
-    bright5 = "907aa9";
-    bright6 = "d7827e";
-    bright7 = "575279";
+    bright0 = p.muted;
+    bright1 = p.love;
+    bright2 = p.pine;
+    bright3 = p.gold;
+    bright4 = p.foam;
+    bright5 = p.iris;
+    bright6 = p.rose;
+    bright7 = p.text;
   };
 in
 {

@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  p = import ../palette.nix;
+in
 {
   programs.waybar = {
     enable = true;
@@ -57,11 +60,11 @@
             weeks-pos = "right";
             on-scroll = 1;
             format = {
-              months = "<span color='#9893a5'><b>{}</b></span>";
-              days = "<span color='#9893a5'><b>{}</b></span>";
-              weeks = "<span color='#797593'><b>W{}</b></span>";
-              weekdays = "<span color='#d7827e'><b>{}</b></span>";
-              today = "<span color='#907aa9'><b><u>{}</u></b></span>";
+              months = "<span color='#${p.muted}'><b>{}</b></span>";
+              days = "<span color='#${p.muted}'><b>{}</b></span>";
+              weeks = "<span color='#${p.subtle}'><b>W{}</b></span>";
+              weekdays = "<span color='#${p.rose}'><b>{}</b></span>";
+              today = "<span color='#${p.iris}'><b><u>{}</u></b></span>";
             };
           };
           interval = 60;
@@ -160,9 +163,9 @@
           min-height: 0;
       }
       window#waybar {
-          background: #faf4ed;
-          color: #575279;
-          border-bottom: 2px solid #907aa9;
+          background: #${p.base};
+          color: #${p.text};
+          border-bottom: 2px solid #${p.iris};
       }
       #workspaces {
           margin: 0 4px;
@@ -170,61 +173,61 @@
       #workspaces button {
           padding: 0 8px;
           background: transparent;
-          color: #575279;
+          color: #${p.text};
           transition: all 0.2s ease;
           font-size: 14px;
       }
       #workspaces button.focused,
       #workspaces button.active {
-          color: #907aa9;
+          color: #${p.iris};
           font-weight: 600;
       }
       #workspaces button.visible {
-          color: #907aa9;
+          color: #${p.iris};
       }
       #workspaces button.urgent {
-          background: #b4637a;
-          color: #faf4ed;
+          background: #${p.love};
+          color: #${p.base};
       }
       #workspaces button:hover {
-          background: #dfdad9;
-          color: #575279;
+          background: #${p.highlightMed};
+          color: #${p.text};
       }
       #custom-nixos {
           padding: 0 6px 0 12px;
-          color: #907aa9;
+          color: #${p.iris};
           font-size: 16px;
           font-weight: 700;
       }
       #mode {
-          background: #b4637a;
-          color: #faf4ed;
+          background: #${p.love};
+          color: #${p.base};
           padding: 0 12px;
           margin: 0 4px;
       }
       #clock {
           padding: 0 16px;
           font-weight: 600;
-          color: #575279;
+          color: #${p.text};
       }
       #tray,
       #pulseaudio,
       #network,
       #battery {
           padding: 0 6px;
-          color: #575279;
+          color: #${p.text};
       }
       #network.disconnected {
-          color: #797593;
+          color: #${p.subtle};
       }
       #pulseaudio.muted {
-          color: #797593;
+          color: #${p.subtle};
       }
       #battery.warning {
-          color: #ea9d34;
+          color: #${p.gold};
       }
       #battery.critical {
-          color: #b4637a;
+          color: #${p.love};
           animation: blink 1s linear infinite;
       }
       @keyframes blink {
