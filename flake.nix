@@ -61,7 +61,6 @@
       nixosConfigurations = {
         think = mkSystem "think" "think";
         meth = mkSystem "meth" "meth";
-        retard = mkSystem "retard" "retard";
       };
 
       homeConfigurations."adi@think" = home-manager.lib.homeManagerConfiguration {
