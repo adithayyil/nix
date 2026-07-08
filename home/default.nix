@@ -117,6 +117,7 @@ in
       (pkgs.writeShellScriptBin "ff-ext" (builtins.readFile ../scripts/ff-ext.sh))
       (pkgs.writeShellScriptBin "audio-cycle" (builtins.readFile ../scripts/audio_switcher.sh))
       (pkgs.writeShellScriptBin "xhci-reset" (builtins.readFile ../scripts/usb_reset.sh))
+      (pkgs.writeShellScriptBin "rawcp" (builtins.readFile ../scripts/rawcp.sh))
     ];
 
   xdg.enable = true;
