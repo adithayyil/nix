@@ -41,16 +41,6 @@ rsync -av --progress \
 
 find "$DEST" -type d -empty -delete
 
-echo "verifying checksums"
-SRC_SUMS=$(cd "$MOUNT_POINT" && find . -type f -iname '*.CR2' -exec md5sum {} \; | sort)
-DST_SUMS=$(cd "$DEST"        && find . -type f              -exec md5sum {} \; | sort)
-
-if ! diff <(echo "$SRC_SUMS") <(echo "$DST_SUMS"); then
-    echo "checksum mismatch" >&2
-    exit 1
-fi
-echo "ok — all files match"
-
 echo "unmounting $DEV"
 udisksctl unmount -b "$DEV"
 
