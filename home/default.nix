@@ -56,6 +56,7 @@ in
       rustlings
       typst
       bruno
+      nodejs
 
       # cli
       wget
@@ -127,5 +128,8 @@ in
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
     NIXOS_OZONE_WL = "1";
     EDITOR = "nvim";
+    NPM_CONFIG_PREFIX = "${config.home.homeDirectory}/.npm-global";
   };
+
+  home.sessionPath = [ "${config.home.homeDirectory}/.npm-global/bin" ];
 }
