@@ -101,6 +101,7 @@ in
       qbittorrent
       android-tools
       universal-android-debloater
+      exiftool
 
       # wl utilities
       brightnessctl

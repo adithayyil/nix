@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # rawcp: mount an SD card and copy .CR2 files into ~/pix/raw/YYYY/YYYY-MM-DD
+# Sorted by EXIF DateTimeOriginal (shutter time), not import time.
 # Usage: rawcp <device>   (ex. sda1 or /dev/sda1)
 
 set -euo pipefail
@@ -29,17 +30,12 @@ if [[ -z "$MOUNT_POINT" ]]; then
 fi
 echo "mounted at $MOUNT_POINT"
 
-DEST="$DEST_ROOT/$(date +%Y/%Y-%m-%d)"
-mkdir -p "$DEST"
-
-echo "copying .CR2 files -> $DEST"
-rsync -av --progress \
-    --include='*/' \
-    --include='*.CR2' --include='*.cr2' \
-    --exclude='*' \
-    "$MOUNT_POINT"/ "$DEST"/
-
-find "$DEST" -type d -empty -delete
+echo "copying .CR2 files -> $DEST_ROOT/YYYY/YYYY-MM-DD (by EXIF date)"
+exiftool -r -progress -o . \
+    -d "$DEST_ROOT/%Y/%Y-%m-%d" \
+    '-Directory<DateTimeOriginal' \
+    -ext CR2 \
+    "$MOUNT_POINT"
 
 echo "unmounting $DEV"
 udisksctl unmount -b "$DEV"
