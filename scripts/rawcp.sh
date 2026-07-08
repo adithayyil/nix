@@ -40,4 +40,4 @@ exiftool -r -progress -o . \
 echo "unmounting $DEV"
 udisksctl unmount -b "$DEV"
 
-echo "done: $DEST"
+echo "done: $DEST_ROOT"
