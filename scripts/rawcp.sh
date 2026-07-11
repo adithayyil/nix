@@ -30,14 +30,14 @@ if [[ -z "$MOUNT_POINT" ]]; then
 fi
 echo "mounted at $MOUNT_POINT"
 
+trap 'echo "unmounting $DEV"; udisksctl unmount -b "$DEV" || true' EXIT
+
 echo "copying .CR2 files -> $DEST_ROOT/YYYY/YYYY-MM-DD (by EXIF date)"
 exiftool -r -progress -o . \
     -d "$DEST_ROOT/%Y/%Y-%m-%d" \
     '-Directory<DateTimeOriginal' \
     -ext CR2 \
-    "$MOUNT_POINT"
-
-echo "unmounting $DEV"
-udisksctl unmount -b "$DEV"
+    -if "not -e \"$DEST_ROOT/\${DateTimeOriginal;DateFmt('%Y/%Y-%m-%d')}/\$FileName\"" \
+    "$MOUNT_POINT" || true
 
 echo "done: $DEST_ROOT"
