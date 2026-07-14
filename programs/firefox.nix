@@ -112,6 +112,13 @@
           installation_mode = "force_installed";
           private_browsing = true;
         };
+
+        # Are.na
+        "{4245110a-2f3e-4f78-8303-10cae12384cc}" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/file/4876135/are_na-2.13.4.xpi";
+          installation_mode = "force_installed";
+          private_browsing = true;
+        };
       };
     };
   };
