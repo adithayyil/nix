@@ -173,7 +173,10 @@ in
 
       # ─── Navigation & finders ───────────────────────────────
       telescope.enable = true;
-      filetree.neo-tree.enable = true;
+      filetree.neo-tree = {
+        enable = true;
+        setupOpts.filesystem.filtered_items.hide_gitignored = false;
+      };
       binds.whichKey.enable = true;
 
       # ─── Editing helpers ────────────────────────────────────
