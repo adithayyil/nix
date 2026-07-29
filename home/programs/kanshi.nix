@@ -70,6 +70,21 @@
         ];
       }
       {
+        profile.name = "msi-mag275qf";
+        profile.outputs = [
+          {
+            criteria = "Microstep MAG 275QF X30 CE8M405B00844";
+            mode = "2560x1440@143.999Hz";
+            position = "0,0";
+          }
+          {
+            criteria = "eDP-1";
+            mode = "1920x1080@60.001Hz";
+            position = "320,1440";
+          }
+        ];
+      }
+      {
         profile.name = "laptop";
         profile.outputs = [
           {
