@@ -12,24 +12,24 @@
     # Disable default config to avoid deprecation warning
     enableDefaultConfig = false;
 
-    matchBlocks = {
+    settings = {
       "meth" = {
-        hostname = "192.168.2.111";
-        user = "adi";
-        identityFile = "~/.ssh/meth";
+        HostName = "192.168.2.111";
+        User = "adi";
+        IdentityFile = "~/.ssh/meth";
       };
 
       "github.com" = {
-        identityFile = "~/.ssh/github";
+        IdentityFile = "~/.ssh/github";
       };
 
       "codeberg.org" = {
-        identityFile = "~/.ssh/git";
+        IdentityFile = "~/.ssh/git";
       };
 
       "git.uwaterloo.ca" = {
-        identityFile = "~/.ssh/git";
-        extraOptions.IdentitiesOnly = "yes";
+        IdentityFile = "~/.ssh/git";
+        IdentitiesOnly = "yes";
       };
     };
   };
