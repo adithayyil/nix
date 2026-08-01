@@ -120,6 +120,7 @@ in
       (pkgs.writeShellScriptBin "xhci-reset" (builtins.readFile ../scripts/usb_reset.sh))
       (pkgs.writeShellScriptBin "rawcp" (builtins.readFile ../scripts/rawcp.sh))
       (pkgs.writeShellScriptBin "watch" (builtins.readFile ../scripts/watch.sh))
+      (pkgs.writeShellScriptBin "pomo" (builtins.readFile ../scripts/pomo.sh))
     ];
 
   xdg.enable = true;
