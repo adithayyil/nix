@@ -27,7 +27,7 @@ break_screen() {  # fullscreen foot window, counts down brk, then exits
       c "$(printf "%d:%02d" $((s/60)) $((s%60)))" "$dim"; echo
       c "#$N done" "$dim"
       sleep 1
-    done'
+    done' 2>/dev/null
 }
 
 while :; do
