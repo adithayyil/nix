@@ -65,6 +65,7 @@ in
       just
       jq
       fzf
+      fd
 
       # AI
       claude-code
@@ -78,12 +79,8 @@ in
       # python tools
       uv
 
-      # productivity
-      anki
-
       # communication
       signal-desktop
-      thunderbird
 
       # media
       mpv
