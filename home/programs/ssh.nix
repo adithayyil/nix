@@ -14,7 +14,7 @@
 
     settings = {
       "meth" = {
-        HostName = "192.168.2.111";
+        HostName = "10.0.0.76";
         User = "adi";
         IdentityFile = "~/.ssh/meth";
       };
