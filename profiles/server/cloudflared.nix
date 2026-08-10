@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   services.cloudflared = {
@@ -20,5 +20,12 @@
   systemd.services.cloudflared-tunnel-b5601f71-3e24-45bd-b7ee-28656611c0ac = {
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
+    # network-online can fire before DNS is actually reachable; keep retrying
+    # instead of giving up after the default 5-in-10s burst.
+    serviceConfig = {
+      Restart = lib.mkForce "always";
+      RestartSec = 10;
+      StartLimitIntervalSec = 0;
+    };
   };
 }
