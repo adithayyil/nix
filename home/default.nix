@@ -10,6 +10,7 @@
 let
   davinci = import ../pkgs/davinci-resolve { inherit pkgs pkgs-stable; };
   vesktop = import ../pkgs/vesktop { inherit pkgs; };
+  photogimp = pkgs.callPackage ../pkgs/photogimp { };
   spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
@@ -90,7 +91,6 @@ in
       art
       figma-linux
       obs-studio
-      gimp
 
       # gaming
       lumafly
@@ -114,6 +114,7 @@ in
     ])
     ++ [
       vesktop
+      photogimp
       davinci
       (pkgs.writeShellScriptBin "ff-ext" (builtins.readFile ../scripts/ff-ext.sh))
       (pkgs.writeShellScriptBin "audio-cycle" (builtins.readFile ../scripts/audio_switcher.sh))
