@@ -113,7 +113,7 @@ in
       (pkgs.writeShellScriptBin "audio-cycle" (builtins.readFile ../scripts/audio_switcher.sh))
       (pkgs.writeShellScriptBin "xhci-reset" (builtins.readFile ../scripts/usb_reset.sh))
       (pkgs.writeShellScriptBin "rawcp" (builtins.readFile ../scripts/rawcp.sh))
-      (pkgs.writeShellScriptBin "watch" (builtins.readFile ../scripts/watch.sh))
+      (pkgs.writeShellScriptBin "watch" (builtins.readFile ../scripts/watch/watch.sh))
       (pkgs.writeShellScriptBin "pomo" (builtins.readFile ../scripts/pomo.sh))
     ];
 
