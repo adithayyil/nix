@@ -13,6 +13,7 @@
           "store.adithayyil.com" = "http://localhost:8080";
           "monitor.adithayyil.com" = "http://localhost:3001";
           "watch.mangoes.win" = "http://localhost:80";
+          "comet.mangoes.win" = "http://localhost:8000";
         };
       };
     };

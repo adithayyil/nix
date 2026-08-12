@@ -11,7 +11,7 @@ echo "installing watch -> $BIN/watch"
 curl -fsSL "$BASE/watch" -o "$BIN/watch"
 chmod +x "$BIN/watch"
 
-[ -f "$CONF/config" ] || printf 'COMET_URL="http://localhost:8000"\n' > "$CONF/config"
+[ -f "$CONF/config" ] || printf 'COMET_URL="https://comet.mangoes.win"\n' > "$CONF/config"
 
 missing=
 for c in curl jq fzf mpv; do

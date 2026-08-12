@@ -9,6 +9,7 @@
     ./caddy.nix
     ./copyparty.nix
     ./cloudflared.nix
+    ./comet.nix
     ./uptime-kuma.nix
     ./nat.nix
   ];
