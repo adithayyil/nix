@@ -14,6 +14,7 @@
           "monitor.adithayyil.com" = "http://localhost:3001";
           "watch.mangoes.win" = "http://localhost:80";
           "comet.mangoes.win" = "http://localhost:8000";
+          "ssh.mangoes.win" = "ssh://localhost:22";
         };
       };
     };

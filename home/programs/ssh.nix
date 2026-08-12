@@ -14,7 +14,14 @@
 
     settings = {
       "meth" = {
-        HostName = "10.0.0.76";
+        HostName = "ssh.mangoes.win";
+        User = "adi";
+        IdentityFile = "~/.ssh/meth";
+        ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
+      };
+
+      "meth.local" = {
+        HostName = "meth.local";
         User = "adi";
         IdentityFile = "~/.ssh/meth";
       };

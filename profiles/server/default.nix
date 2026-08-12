@@ -10,6 +10,7 @@
     ./copyparty.nix
     ./cloudflared.nix
     ./comet.nix
+    ./avahi.nix
     ./uptime-kuma.nix
     ./nat.nix
   ];
