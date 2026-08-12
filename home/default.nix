@@ -3,7 +3,6 @@
   pkgs,
   pkgs-stable,
   lib,
-  inputs,
   ...
 }:
 
@@ -11,7 +10,7 @@ let
   davinci = import ../pkgs/davinci-resolve { inherit pkgs pkgs-stable; };
   vesktop = import ../pkgs/vesktop { inherit pkgs; };
   photogimp = pkgs.callPackage ../pkgs/photogimp { };
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  spotify = import ../pkgs/spotify { inherit pkgs; };
 in
 {
   imports = [
@@ -29,15 +28,8 @@ in
     ./shell/bash.nix
   ];
 
-  programs.spicetify = {
-    enable = true;
-    enabledExtensions = with spicePkgs.extensions; [
-      adblock
-      hidePodcasts
-    ];
-    theme = spicePkgs.themes.comfy;
-    colorScheme = "rose-pine-dawn";
-  };
+  # spotify-adblock needs config.toml; ponytail: user config wins, this is the fallback
+  xdg.configFile."spotify-adblock/config.toml".source = spotify.adblockConfig;
 
   home.username = "adi";
   home.homeDirectory = "/home/adi";
@@ -115,6 +107,7 @@ in
     ++ [
       vesktop
       photogimp
+      spotify
       davinci
       (pkgs.writeShellScriptBin "ff-ext" (builtins.readFile ../scripts/ff-ext.sh))
       (pkgs.writeShellScriptBin "audio-cycle" (builtins.readFile ../scripts/audio_switcher.sh))
