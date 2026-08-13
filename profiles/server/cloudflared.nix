@@ -1,26 +1,33 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  tunnelId = "b5601f71-3e24-45bd-b7ee-28656611c0ac";
+
+  ingress = {
+    "vault.mangoes.win" = "http://localhost:80";
+    "store.mangoes.win" = "http://localhost:8080";
+    "status.mangoes.win" = "http://localhost:3001";
+    "watch.mangoes.win" = "http://localhost:80";
+    "stream.mangoes.win" = "http://localhost:8000";
+    "ssh.mangoes.win" = "ssh://localhost:22";
+  };
+in
 {
   services.cloudflared = {
     enable = true;
-    tunnels = {
-      "b5601f71-3e24-45bd-b7ee-28656611c0ac" = {
-        credentialsFile = config.sops.secrets."cloudflared/credentials".path;
-        default = "http_status:404";
-
-        ingress = {
-          "vault.adithayyil.com" = "http://localhost:80";
-          "store.adithayyil.com" = "http://localhost:8080";
-          "monitor.adithayyil.com" = "http://localhost:3001";
-          "watch.mangoes.win" = "http://localhost:80";
-          "comet.mangoes.win" = "http://localhost:8000";
-          "ssh.mangoes.win" = "ssh://localhost:22";
-        };
-      };
+    tunnels.${tunnelId} = {
+      credentialsFile = config.sops.secrets."cloudflared/credentials".path;
+      default = "http_status:404";
+      inherit ingress;
     };
   };
 
-  systemd.services.cloudflared-tunnel-b5601f71-3e24-45bd-b7ee-28656611c0ac = {
+  systemd.services."cloudflared-tunnel-${tunnelId}" = {
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
     # network-online can fire before DNS is actually reachable; keep retrying
