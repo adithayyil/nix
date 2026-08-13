@@ -18,7 +18,6 @@
       charge-default = "sudo tlp setcharge";
     };
 
-
     historyFile = "${config.home.homeDirectory}/.bash_history";
     historyFileSize = 10000;
     historySize = 10000;

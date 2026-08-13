@@ -10,11 +10,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    deploy-rs = {
-      url = "github:serokell/deploy-rs";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,11 +30,9 @@
 
   outputs =
     {
-      self,
       nixpkgs,
       nixpkgs-stable,
       home-manager,
-      deploy-rs,
       sops-nix,
       copyparty,
       nvf,
@@ -52,7 +45,12 @@
         nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = {
-            inherit hostname copyparty sops-nix comin;
+            inherit
+              hostname
+              copyparty
+              sops-nix
+              comin
+              ;
           };
           modules = [ ./hosts/${configName}/configuration.nix ];
         };
@@ -79,16 +77,5 @@
           ./home
         ];
       };
-
-      deploy.nodes.meth = {
-        hostname = "meth";
-        profiles.system = {
-          sshUser = "adi";
-          user = "root";
-          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.meth;
-        };
-      };
-
-      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     };
 }

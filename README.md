@@ -4,7 +4,7 @@ My NixOS flake with multi-host support and standalone home-manager.
 
 ## Hosts
 
-- **think**: desktop 
+- **think**: desktop
 - **meth**: server
 
 ## Structure
@@ -12,7 +12,7 @@ My NixOS flake with multi-host support and standalone home-manager.
 ```
 ~/nix/
 ├── flake.nix            # Flake entry point
-├── justfile             # Build/deploy automations
+├── justfile             # Task automation
 ├── hosts/               # Per-host configs
 ├── common/              # Shared across all hosts
 ├── profiles/            # Role-based (desktop, server)
@@ -25,18 +25,16 @@ My NixOS flake with multi-host support and standalone home-manager.
 
 ### Desktop
 ```bash
-just                # Rebuild system + home-manager
+just                # Rebuild system + HM 
 just switch         # System only
-just home           # Home-manager only (fast)
+just home           # HM only
 just upgrade        # Update flake + rebuild
 ```
 
 ### Server
-```bash
-just deploy meth         # Deploy to server remotely
-just ssh meth            # SSH to server
-just deploy-upgrade meth # Update + deploy
-```
+
+self deployment via comin.
+reports pass/fail to the commit status
 
 ### Secrets
 ```bash

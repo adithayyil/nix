@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   pkgs-stable,
   lib,
@@ -67,7 +66,6 @@ in
       # nix tools
       nixfmt
       nixfmt-tree
-      deploy-rs
 
       # python tools
       uv
@@ -109,13 +107,15 @@ in
       photogimp
       spotify
       davinci
-      (pkgs.writeShellScriptBin "ff-ext" (builtins.readFile ../scripts/ff-ext.sh))
-      (pkgs.writeShellScriptBin "audio-cycle" (builtins.readFile ../scripts/audio_switcher.sh))
-      (pkgs.writeShellScriptBin "xhci-reset" (builtins.readFile ../scripts/usb_reset.sh))
-      (pkgs.writeShellScriptBin "rawcp" (builtins.readFile ../scripts/rawcp.sh))
-      (pkgs.writeShellScriptBin "watch" (builtins.readFile ../scripts/watch/watch.sh))
-      (pkgs.writeShellScriptBin "pomo" (builtins.readFile ../scripts/pomo.sh))
-    ];
+    ]
+    ++ lib.mapAttrsToList (name: src: pkgs.writeShellScriptBin name (builtins.readFile src)) {
+      "ff-ext" = ../scripts/ff-ext.sh;
+      "audio-cycle" = ../scripts/audio_switcher.sh;
+      "xhci-reset" = ../scripts/usb_reset.sh;
+      "rawcp" = ../scripts/rawcp.sh;
+      "watch" = ../scripts/watch/watch.sh;
+      "pomo" = ../scripts/pomo.sh;
+    };
 
   xdg.enable = true;
 
