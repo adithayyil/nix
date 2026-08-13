@@ -11,6 +11,7 @@
     ./cloudflared.nix
     ./comet.nix
     ./avahi.nix
+    ./comin.nix
     ./uptime-kuma.nix
     ./nat.nix
   ];

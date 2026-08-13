@@ -26,6 +26,11 @@
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    comin = {
+      url = "github:nlewo/comin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -38,6 +43,7 @@
       sops-nix,
       copyparty,
       nvf,
+      comin,
       ...
     }:
     let
@@ -46,7 +52,7 @@
         nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = {
-            inherit hostname copyparty sops-nix;
+            inherit hostname copyparty sops-nix comin;
           };
           modules = [ ./hosts/${configName}/configuration.nix ];
         };
