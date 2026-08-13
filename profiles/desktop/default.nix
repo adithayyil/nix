@@ -6,6 +6,6 @@
     ./power.nix
     ./services.nix
     ./udev.nix
-    ./comet.nix
+    ../../common/comet.nix
   ];
 }

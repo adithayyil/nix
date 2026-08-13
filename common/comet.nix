@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   virtualisation.podman.enable = true;
 

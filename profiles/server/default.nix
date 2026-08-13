@@ -9,7 +9,7 @@
     ./caddy.nix
     ./copyparty.nix
     ./cloudflared.nix
-    ./comet.nix
+    ../../common/comet.nix
     ./avahi.nix
     ./comin.nix
     ./uptime-kuma.nix

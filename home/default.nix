@@ -6,7 +6,7 @@
 }:
 
 let
-  davinci = import ../pkgs/davinci-resolve { inherit pkgs pkgs-stable; };
+  davinci = import ../pkgs/davinci-resolve { inherit pkgs-stable; };
   vesktop = import ../pkgs/vesktop { inherit pkgs; };
   photogimp = pkgs.callPackage ../pkgs/photogimp { };
   spotify = import ../pkgs/spotify { inherit pkgs; };
@@ -97,8 +97,6 @@ in
       brightnessctl
       wl-clipboard
       hyprshot
-      swaylock-effects
-      waybar
       pulseaudio
       libnotify
     ])
