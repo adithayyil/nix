@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ ... }:
 
 {
   sops = {
@@ -20,7 +15,6 @@
         mode = "0400";
       };
 
-      # codeberg api token (commit-status write) — comin reports deploy status
       "codeberg/status-token" = {
         mode = "0400";
       };

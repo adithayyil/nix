@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ ... }:
 
 {
   services.openssh = {
@@ -19,8 +14,6 @@
 
     ports = [ 22 ];
   };
-
-  users.users.adi.openssh.authorizedKeys.keys = [ ];
 
   services.fail2ban = {
     enable = true;

@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, lib, ... }:
 
 let
   tunnelId = "b5601f71-3e24-45bd-b7ee-28656611c0ac";
