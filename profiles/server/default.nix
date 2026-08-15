@@ -9,6 +9,7 @@
     ./caddy.nix
     ./copyparty.nix
     ./cloudflared.nix
+    ./flipp-mcp.nix
     ../../common/comet.nix
     ./avahi.nix
     ./comin.nix

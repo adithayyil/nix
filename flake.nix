@@ -26,6 +26,11 @@
       url = "github:nlewo/comin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    flipp-mcp = {
+      url = "github:adithayyil/flipp-mcp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -37,6 +42,7 @@
       copyparty,
       nvf,
       comin,
+      flipp-mcp,
       ...
     }:
     let
@@ -50,6 +56,7 @@
               copyparty
               sops-nix
               comin
+              flipp-mcp
               ;
           };
           modules = [ ./hosts/${configName}/configuration.nix ];
