@@ -62,6 +62,7 @@ in
       # AI
       claude-code
       github-copilot-cli
+      devin-cli
 
       # nix tools
       nixfmt
