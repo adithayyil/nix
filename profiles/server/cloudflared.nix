@@ -9,6 +9,7 @@ let
     "status.mangoes.win" = "http://localhost:3001";
     "watch.mangoes.win" = "http://localhost:80";
     "stream.mangoes.win" = "http://localhost:8000";
+    "flipp.adithayyil.com" = "http://localhost:8081";
     "ssh.mangoes.win" = "ssh://localhost:22";
   };
 in
