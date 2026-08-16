@@ -153,7 +153,7 @@ in
 
     llamaPort = lib.mkOption {
       type = lib.types.port;
-      default = 8081;
+      default = 18081;
       description = "llama-server HTTP bind port.";
     };
 
