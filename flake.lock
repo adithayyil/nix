@@ -281,6 +281,26 @@
         "type": "github"
       }
     },
+    "ragtag": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1786915542,
+        "narHash": "sha256-NArsvEx4K79CLmk42Mwx5RZd20DbJiwlztybAFTSxCY=",
+        "owner": "adithayyil",
+        "repo": "ragtag",
+        "rev": "ba997a8cce3d7cf3c0319fc0c466f36302895670",
+        "type": "github"
+      },
+      "original": {
+        "owner": "adithayyil",
+        "repo": "ragtag",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "comin": "comin",
@@ -290,6 +310,7 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-stable": "nixpkgs-stable",
         "nvf": "nvf",
+        "ragtag": "ragtag",
         "sops-nix": "sops-nix"
       }
     },

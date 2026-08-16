@@ -17,6 +17,7 @@
     ../../common/nix.nix
 
     ../../profiles/server
+    ../../common/sops.nix
 
     copyparty.nixosModules.default
     sops-nix.nixosModules.sops
@@ -26,6 +27,19 @@
   nixpkgs.overlays = [ copyparty.overlays.default ];
 
   networking.networkmanager.enable = true;
+
+  services.ragtag = {
+    enable = true;
+    role = "both";
+    # Copy or symlink a GGUF here and update the path.
+    model = "/srv/ragtag/models/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf";
+    totalLayers = 22;
+    bytesPerLayer = 30000000;
+    grpc = "127.0.0.1:50051";
+    http = "127.0.0.1:3000";
+    hostname = "meth";
+    nodeId = "11111111-1111-1111-1111-111111111111";
+  };
 
   environment.systemPackages = with pkgs; [
     htop

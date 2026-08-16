@@ -31,6 +31,12 @@
       url = "github:adithayyil/flipp-mcp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Private — see profiles/server/nix-conf.nix for netrc/token setup.
+    ragtag = {
+      url = "github:adithayyil/ragtag";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -43,6 +49,7 @@
       nvf,
       comin,
       flipp-mcp,
+      ragtag,
       ...
     }:
     let
@@ -57,9 +64,13 @@
               sops-nix
               comin
               flipp-mcp
+              ragtag
               ;
           };
-          modules = [ ./hosts/${configName}/configuration.nix ];
+          modules = [
+            ./hosts/${configName}/configuration.nix
+            ./modules/ragtag.nix
+          ];
         };
     in
     {

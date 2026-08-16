@@ -1,4 +1,10 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  sops-nix,
+  ...
+}:
 
 {
   imports = [
@@ -9,14 +15,39 @@
     ../../common/users.nix
     ../../common/fonts.nix
     ../../common/nix.nix
+    ../../common/sops.nix
 
     ../../profiles/desktop
 
     ../../programs/firefox.nix
     ../../programs/steam.nix
+
+    sops-nix.nixosModules.sops
   ];
 
+  # think's age key is at the user path instead of /var/lib/sops-nix/key.txt.
+  sops.age.keyFile = lib.mkForce "/home/adi/.config/sops/age/keys.txt";
+
   networking.networkmanager.enable = true;
+
+  services.ragtag = {
+    enable = true;
+    role = "node";
+    coordinator = "127.0.0.1:50051";
+    listen = "127.0.0.1:50060";
+    rpcAddr = "127.0.0.1:50053";
+    advertiseHost = "127.0.0.1";
+    hostname = "think";
+    nodeId = "22222222-2222-2222-2222-222222222222";
+    tunnel = {
+      enable = true;
+      coordinatorSsh = "meth";
+      localGrpc = 50051;
+      localHttp = 3000;
+      reverseRpc = 50053;
+      reverseRing = 50060;
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     sops
