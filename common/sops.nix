@@ -8,14 +8,16 @@
     mode = "0400";
   };
 
-  sops.templates."github-netrc" = {
+  sops.templates."access-tokens" = {
+    path = "/etc/nix/access-tokens.conf";
+    mode = "0440";
+    group = "wheel";
     content = ''
-      machine github.com
-        login ${config.sops.placeholder."github/ragtag-token"}
-        password x-oauth-basic
+      access-tokens = github.com=${config.sops.placeholder."github/ragtag-token"}
     '';
   };
 
-  # Nix uses this to authenticate the private github:adithayyil/ragtag flake.
-  nix.settings.netrc-file = config.sops.templates."github-netrc".path;
+  nix.extraOptions = ''
+    !include /etc/nix/access-tokens.conf
+  '';
 }
