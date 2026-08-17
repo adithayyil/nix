@@ -35,11 +35,12 @@
     model = "/srv/ragtag/models/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf";
     totalLayers = 22;
     bytesPerLayer = 30000000;
-    grpc = "127.0.0.1:50051";
-    http = "127.0.0.1:3000";
+    grpc = "0.0.0.0:50051";
+    http = "0.0.0.0:3000";
     llamaPort = 18081;
     hostname = "meth";
     nodeId = "11111111-1111-1111-1111-111111111111";
+    openFirewall = true;
   };
 
   environment.systemPackages = with pkgs; [

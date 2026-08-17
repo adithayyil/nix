@@ -33,12 +33,12 @@
   services.ragtag = {
     enable = true;
     role = "node";
+    # mDNS discovery is preferred on the LAN; these are tunnel fallbacks.
     coordinator = "127.0.0.1:50051";
-    listen = "127.0.0.1:50060";
     rpcAddr = "127.0.0.1:50053";
-    advertiseHost = "127.0.0.1";
     hostname = "think";
     nodeId = "22222222-2222-2222-2222-222222222222";
+    openFirewall = true;
     tunnel = {
       enable = true;
       coordinatorSsh = "meth";

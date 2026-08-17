@@ -106,19 +106,30 @@ in
     rpcAddr = lib.mkOption {
       type = lib.types.str;
       default = "127.0.0.1:50052";
-      description = "Address the node's llama-rpc-server should listen on and advertise.";
+      description = ''
+        Address advertised as this node's llama-rpc-server endpoint.
+        The port is used for binding and advertising; the IP is overridden when
+        advertise-host is "auto".
+      '';
     };
 
     listen = lib.mkOption {
       type = lib.types.str;
-      default = "127.0.0.1:0";
-      description = "Bind address for the ring transport server.";
+      default = "0.0.0.0:50060";
+      description = ''
+        Bind address for the ring transport server. 0.0.0.0 accepts both
+        direct LAN connections and reverse-forwarded tunnel connections.
+      '';
     };
 
     advertiseHost = lib.mkOption {
       type = lib.types.str;
-      default = "127.0.0.1";
-      description = "IP/host passed to llama-rpc-server --host.";
+      default = "auto";
+      description = ''
+        IP or "auto" to advertise via mDNS and heartbeats. "auto" picks the
+        local IP on the same subnet as the discovered coordinator, falling back
+        to 127.0.0.1 for tunnel mode.
+      '';
     };
 
     freeRamBytes = lib.mkOption {
@@ -228,6 +239,10 @@ in
         (lib.toInt (lib.last (lib.splitString ":" cfg.grpc)))
         (lib.toInt (lib.last (lib.splitString ":" cfg.http)))
       ]
+      ++ lib.optionals (cfg.role == "node" || cfg.role == "both") [
+        (lib.toInt (lib.last (lib.splitString ":" cfg.rpcAddr)))
+        (lib.toInt (lib.last (lib.splitString ":" cfg.listen)))
+      ]
     );
 
     systemd.services.ragtag-coordinator = lib.mkIf (cfg.role == "coordinator" || cfg.role == "both") {
@@ -263,6 +278,8 @@ in
               "${httpHost}:${httpPort}"
               "--hostname"
               cfg.hostname
+              "--advertise-host"
+              cfg.advertiseHost
               "--total-layers"
               (toString cfg.totalLayers)
               "--bytes-per-layer"
@@ -360,9 +377,8 @@ in
           "-N"
           "-L 127.0.0.1:${toString cfg.tunnel.localGrpc}:${cfg.coordinator}"
           "-L 127.0.0.1:${toString cfg.tunnel.localHttp}:127.0.0.1:3000"
-          "-R 127.0.0.1:${toString cfg.tunnel.reverseRpc}:${cfg.rpcAddr}"
-          "-R 127.0.0.1:${toString cfg.tunnel.reverseRing}:${cfg.listen}"
-          cfg.tunnel.coordinatorSsh
+          "-R 127.0.0.1:${toString cfg.tunnel.reverseRpc}:127.0.0.1:${lib.last (lib.splitString ":" cfg.rpcAddr)}"
+          "-R 127.0.0.1:${toString cfg.tunnel.reverseRing}:127.0.0.1:${lib.last (lib.splitString ":" cfg.listen)}"
         ];
       };
     };

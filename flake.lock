@@ -288,11 +288,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786995415,
-        "narHash": "sha256-tg8v1uWsq8CX795FN/DqOMMjc/2ixNwr8Td0pyccCVM=",
+        "lastModified": 1787001482,
+        "narHash": "sha256-OUqB8jrn6MdBkq4HNCXaRcBpOH8870JDG0YwnrZYkvo=",
         "owner": "adithayyil",
         "repo": "ragtag",
-        "rev": "4a14b2fce2d84a6080fbae56169c43f760779ad9",
+        "rev": "4e7df085cd735367050a3fe36e110817e8320470",
         "type": "github"
       },
       "original": {
