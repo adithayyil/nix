@@ -379,6 +379,7 @@ in
           "-L 127.0.0.1:${toString cfg.tunnel.localHttp}:127.0.0.1:3000"
           "-R 127.0.0.1:${toString cfg.tunnel.reverseRpc}:127.0.0.1:${lib.last (lib.splitString ":" cfg.rpcAddr)}"
           "-R 127.0.0.1:${toString cfg.tunnel.reverseRing}:127.0.0.1:${lib.last (lib.splitString ":" cfg.listen)}"
+          cfg.tunnel.coordinatorSsh
         ];
       };
     };

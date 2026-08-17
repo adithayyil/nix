@@ -40,6 +40,8 @@
     llamaPort = 18081;
     hostname = "meth";
     nodeId = "11111111-1111-1111-1111-111111111111";
+    # Use a different ring port than think's reverse tunnel (50060).
+    listen = "0.0.0.0:50061";
     openFirewall = true;
   };
 
