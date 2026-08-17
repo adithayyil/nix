@@ -157,6 +157,18 @@ in
       description = "llama-server HTTP bind port.";
     };
 
+    llamaNgpuLayers = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = "0";
+      description = "llama-server --n-gpu-layers value. `0` for CPU-only, `all` for full offload, `null` to omit.";
+    };
+
+    llamaDevice = lib.mkOption {
+      type = lib.types.str;
+      default = "CPU";
+      description = "llama-rpc-server --device value.";
+    };
+
     tunnel.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -249,6 +261,8 @@ in
               "${listenHost}:${listenPort}"
               "--http"
               "${httpHost}:${httpPort}"
+              "--hostname"
+              cfg.hostname
               "--total-layers"
               (toString cfg.totalLayers)
               "--bytes-per-layer"
@@ -261,6 +275,7 @@ in
               (toString cfg.llamaPort)
             ]
             ++ lib.optional (cfg.model != null) "--model ${cfg.model}"
+            ++ lib.optional (cfg.llamaNgpuLayers != null) "--llama-n-gpu-layers ${cfg.llamaNgpuLayers}"
           );
         Restart = "on-failure";
       };
@@ -309,6 +324,7 @@ in
           ++ lib.optional (cfg.freeRamBytes != null) "--free-ram-bytes ${toString cfg.freeRamBytes}"
           ++ lib.optional (cfg.tokensPerSec != null) "--tokens-per-sec ${toString cfg.tokensPerSec}"
           ++ lib.optional cfg.llamaRpcServer "--llama-rpc-server llama-rpc-server"
+          ++ lib.optional cfg.llamaRpcServer "--llama-device ${cfg.llamaDevice}"
         );
         Restart = "on-failure";
       };
