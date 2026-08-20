@@ -342,11 +342,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787262974,
-        "narHash": "sha256-08GfpNqnwbPxYmUX6nPc4KJHOyQTWQQhugzLAivYraM=",
+        "lastModified": 1787264210,
+        "narHash": "sha256-Ii6dyzmulCaH9nIZJyaUgVvaMQ861pRtm15Bgj7DlEw=",
         "ref": "refs/heads/main",
-        "rev": "443d3c9cac3af41bf5c9edee59edb1885f48b5ca",
-        "revCount": 12,
+        "rev": "116826f793b9b2f034e5bf0eeb82b07f2aa48189",
+        "revCount": 17,
         "type": "git",
         "url": "https://codeberg.org/adithayyil/space.git"
       },
