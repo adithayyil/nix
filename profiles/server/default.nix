@@ -14,6 +14,6 @@
     ./avahi.nix
     ./comin.nix
     ./uptime-kuma.nix
-    ./space.nix
+    ./dense.nix
   ];
 }

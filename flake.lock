@@ -41,6 +41,26 @@
         "type": "github"
       }
     },
+    "dense": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1787264692,
+        "narHash": "sha256-cYaHBhaG+73DjU7/LFGw6ooOrxDOChP5Gwwivu+ktqI=",
+        "ref": "refs/heads/main",
+        "rev": "60f8f99936baff4000242eaf597d2b53d809dd0c",
+        "revCount": 18,
+        "type": "git",
+        "url": "https://codeberg.org/adithayyil/dense.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/adithayyil/dense.git"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -305,14 +325,14 @@
       "inputs": {
         "comin": "comin",
         "copyparty": "copyparty",
+        "dense": "dense",
         "flipp-mcp": "flipp-mcp",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-stable": "nixpkgs-stable",
         "nvf": "nvf",
         "ragtag": "ragtag",
-        "sops-nix": "sops-nix",
-        "space": "space"
+        "sops-nix": "sops-nix"
       }
     },
     "sops-nix": {
@@ -333,26 +353,6 @@
         "owner": "Mic92",
         "repo": "sops-nix",
         "type": "github"
-      }
-    },
-    "space": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1787264210,
-        "narHash": "sha256-Ii6dyzmulCaH9nIZJyaUgVvaMQ861pRtm15Bgj7DlEw=",
-        "ref": "refs/heads/main",
-        "rev": "116826f793b9b2f034e5bf0eeb82b07f2aa48189",
-        "revCount": 17,
-        "type": "git",
-        "url": "https://codeberg.org/adithayyil/space.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://codeberg.org/adithayyil/space.git"
       }
     },
     "treefmt-nix": {

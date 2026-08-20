@@ -38,8 +38,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    space = {
-      url = "git+https://codeberg.org/adithayyil/space.git";
+    dense = {
+      url = "git+https://codeberg.org/adithayyil/dense.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -55,7 +55,7 @@
       comin,
       flipp-mcp,
       ragtag,
-      space,
+      dense,
       ...
     }:
     let
@@ -71,7 +71,7 @@
               comin
               flipp-mcp
               ragtag
-              space
+              dense
               ;
           };
           modules = [

@@ -10,7 +10,7 @@ let
     "watch.mangoes.win" = "http://localhost:80";
     "stream.mangoes.win" = "http://localhost:8000";
     "flipp.adithayyil.com" = "http://localhost:8081";
-    "space.mangoes.win" = "http://localhost:8090";
+    "dense.mangoes.win" = "http://localhost:8090";
     "ssh.mangoes.win" = "ssh://localhost:22";
   };
 in
