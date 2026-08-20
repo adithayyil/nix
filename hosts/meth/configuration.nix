@@ -31,17 +31,10 @@
   services.ragtag = {
     enable = true;
     role = "both";
-    # Dense 40B Q4_K_M target that exceeds think's single-node RAM but fits
-    # the pooled total. Total layers and bytes-per-layer are read from the
-    # GGUF file at coordinator startup, so the old manual overrides are
-    # intentionally omitted.
-    # NOTE: do not push/switch until /srv/ragtag/models/gemma-3-40b.Q4_K_M.gguf
-    # is fully downloaded and /srv/ragtag/models/google_gemma-3-1b-it-Q4_K_M.gguf
-    # exists.
-    model = "/srv/ragtag/models/gemma-3-40b.Q4_K_M.gguf";
-    specDraftModel = "/srv/ragtag/models/google_gemma-3-1b-it-Q4_K_M.gguf";
-    specDraftNMax = 3;
-    specType = "draft-simple";
+    # Copy or symlink a GGUF here and update the path.
+    model = "/srv/ragtag/models/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf";
+    totalLayers = 22;
+    bytesPerLayer = 30000000;
     grpc = "0.0.0.0:50051";
     http = "0.0.0.0:3000";
     llamaPort = 18081;
