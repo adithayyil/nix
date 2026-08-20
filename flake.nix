@@ -37,6 +37,11 @@
       url = "github:adithayyil/ragtag";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    space = {
+      url = "git+https://codeberg.org/adithayyil/space.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -50,6 +55,7 @@
       comin,
       flipp-mcp,
       ragtag,
+      space,
       ...
     }:
     let
@@ -65,6 +71,7 @@
               comin
               flipp-mcp
               ragtag
+              space
               ;
           };
           modules = [

@@ -311,7 +311,8 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "nvf": "nvf",
         "ragtag": "ragtag",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "space": "space"
       }
     },
     "sops-nix": {
@@ -332,6 +333,26 @@
         "owner": "Mic92",
         "repo": "sops-nix",
         "type": "github"
+      }
+    },
+    "space": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1787257159,
+        "narHash": "sha256-JN1isp9pr7hImiJDut8gp3MwXF8NoGRLB21bKj8+WTk=",
+        "ref": "refs/heads/main",
+        "rev": "3719376c8a5667d85295b4fb85d80ca86601ee74",
+        "revCount": 6,
+        "type": "git",
+        "url": "https://codeberg.org/adithayyil/space.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/adithayyil/space.git"
       }
     },
     "treefmt-nix": {
