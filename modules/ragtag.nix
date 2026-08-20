@@ -174,6 +174,24 @@ in
       description = "llama-server --n-gpu-layers value. `0` for CPU-only, `all` for full offload, `null` to omit.";
     };
 
+    specDraftModel = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = "Path to a smaller draft GGUF model for speculative decoding (coordinator only).";
+    };
+
+    specDraftNMax = lib.mkOption {
+      type = lib.types.ints.unsigned;
+      default = 3;
+      description = "Maximum number of draft tokens to generate per step.";
+    };
+
+    specType = lib.mkOption {
+      type = lib.types.str;
+      default = "draft-simple";
+      description = "Speculative decoding type. Check `llama-server --help` for valid values.";
+    };
+
     llamaDevice = lib.mkOption {
       type = lib.types.str;
       default = "CPU";
@@ -293,6 +311,9 @@ in
             ]
             ++ lib.optional (cfg.model != null) "--model ${cfg.model}"
             ++ lib.optional (cfg.llamaNgpuLayers != null) "--llama-n-gpu-layers ${cfg.llamaNgpuLayers}"
+            ++ lib.optional (cfg.specDraftModel != null) "--spec-draft-model ${cfg.specDraftModel}"
+            ++ lib.optional (cfg.specDraftModel != null) "--spec-draft-n-max ${toString cfg.specDraftNMax}"
+            ++ lib.optional (cfg.specDraftModel != null) "--spec-type ${cfg.specType}"
           );
         Restart = "on-failure";
       };
