@@ -24,6 +24,9 @@
     openFirewall = true;
   };
 
+  # spacefs-fused needs the setuid fusermount helpers.
+  programs.fuse.enable = true;
+
   services.syncthing = {
     enable = true;
     user = "adi";

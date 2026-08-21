@@ -10,6 +10,7 @@ let
   vesktop = import ../pkgs/vesktop { inherit pkgs; };
   photogimp = pkgs.callPackage ../pkgs/photogimp { };
   spotify = import ../pkgs/spotify { inherit pkgs; };
+  space = pkgs.callPackage ../pkgs/space { };
 in
 {
   imports = [
@@ -106,6 +107,7 @@ in
       photogimp
       spotify
       davinci
+      space
     ]
     ++ lib.mapAttrsToList (name: src: pkgs.writeShellScriptBin name (builtins.readFile src)) {
       "ff-ext" = ../scripts/ff-ext.sh;
