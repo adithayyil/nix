@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787329516,
-        "narHash": "sha256-e7kPZd9+m8e5u57oH93DJsQtlGHsBxuwH/3FyHTjMds=",
+        "lastModified": 1787341791,
+        "narHash": "sha256-MoQSaoiVfuP4WPJpyp85NJdWSkdmXkPmBEs6UKONvEY=",
         "ref": "refs/heads/main",
-        "rev": "d40d57004db6a02b1554784c2ec0d09c83e300ee",
-        "revCount": 26,
+        "rev": "dd139f29dbdad140ff2e033ac26ef680d8409723",
+        "revCount": 35,
         "type": "git",
         "url": "https://codeberg.org/adithayyil/dense.git"
       },
