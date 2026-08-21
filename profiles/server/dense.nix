@@ -1,4 +1,4 @@
-{ pkgs, dense, ... }:
+{ config, pkgs, dense, ... }:
 
 {
   imports = [ dense.nixosModules.default ];
@@ -8,6 +8,7 @@
     host = "127.0.0.1";
     port = 8090;
     dataDir = "/srv/dense";
+    tokenFile = config.sops.secrets."dense/token".path;
   };
 
   # Test material for the FUSE client: large enough that fetching whole files
