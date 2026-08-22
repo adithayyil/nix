@@ -39,7 +39,7 @@
     };
 
     dense = {
-      url = "git+https://codeberg.org/adithayyil/dense.git";
+      url = "git+https://github.com/adithayyil/dense.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

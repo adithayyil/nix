@@ -48,17 +48,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1787341791,
-        "narHash": "sha256-MoQSaoiVfuP4WPJpyp85NJdWSkdmXkPmBEs6UKONvEY=",
+        "lastModified": 1787443142,
+        "narHash": "sha256-U/Nz5HSYgWb1b5ThM+vujw4IyMbuLKVfYVmYzntbSN4=",
         "ref": "refs/heads/main",
-        "rev": "dd139f29dbdad140ff2e033ac26ef680d8409723",
-        "revCount": 35,
+        "rev": "acc294cac60527d92c4f74206a66a4336bdd931b",
+        "revCount": 38,
         "type": "git",
-        "url": "https://codeberg.org/adithayyil/dense.git"
+        "url": "https://github.com/adithayyil/dense.git"
       },
       "original": {
         "type": "git",
-        "url": "https://codeberg.org/adithayyil/dense.git"
+        "url": "https://github.com/adithayyil/dense.git"
       }
     },
     "flake-compat": {
