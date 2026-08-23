@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787443142,
-        "narHash": "sha256-U/Nz5HSYgWb1b5ThM+vujw4IyMbuLKVfYVmYzntbSN4=",
+        "lastModified": 1787444335,
+        "narHash": "sha256-vIjInhk9V3TQobsX49mhBNdHydLfky1ULkOCj1Alvf8=",
         "ref": "refs/heads/main",
-        "rev": "acc294cac60527d92c4f74206a66a4336bdd931b",
-        "revCount": 38,
+        "rev": "377f5872ac6d356458eb4e267b70f8e7b376a930",
+        "revCount": 39,
         "type": "git",
         "url": "https://github.com/adithayyil/dense.git"
       },
