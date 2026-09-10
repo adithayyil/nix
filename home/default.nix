@@ -11,6 +11,7 @@ let
   photogimp = pkgs.callPackage ../pkgs/photogimp { };
   spotify = import ../pkgs/spotify { inherit pkgs; };
   space = pkgs.callPackage ../pkgs/space { };
+  machine0 = pkgs.callPackage ../pkgs/machine0 { };
 in
 {
   imports = [
@@ -23,6 +24,7 @@ in
     ./programs/ssh.nix
     ./programs/zed.nix
     ./programs/neovim.nix
+    ./programs/opencode.nix
     ./programs/zathura.nix
     ./programs/kanshi.nix
     ./shell/bash.nix
@@ -108,6 +110,7 @@ in
       spotify
       davinci
       space
+      machine0
     ]
     ++ lib.mapAttrsToList (name: src: pkgs.writeShellScriptBin name (builtins.readFile src)) {
       "ff-ext" = ../scripts/ff-ext.sh;
@@ -116,6 +119,7 @@ in
       "rawcp" = ../scripts/rawcp.sh;
       "watch" = ../scripts/watch/watch.sh;
       "pomo" = ../scripts/pomo.sh;
+      "aod" = ../scripts/aod.sh;
     };
 
   xdg.enable = true;

@@ -39,6 +39,10 @@ lint:
 fmt:
     find . -name '*.nix' -exec nixfmt {} +
 
+# Toggle always-on display (pause/resume swayidle)
+aod:
+    aod
+
 # Build config for a host
 build host="meth":
     nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel

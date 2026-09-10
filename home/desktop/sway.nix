@@ -114,6 +114,8 @@ in
         "${mod}+Shift+k" = "move up";
         "${mod}+Shift+l" = "move right";
 
+        "${mod}+Shift+Left" = "move workspace to output left";
+        "${mod}+Shift+Right" = "move workspace to output right";
         "${mod}+Shift+Up" = "move workspace to output up";
         "${mod}+Shift+Down" = "move workspace to output down";
 
