@@ -29,7 +29,7 @@
   networking.networkmanager.enable = true;
 
   services.ragtag = {
-    enable = true;
+    enable = false;
     role = "both";
     # Copy or symlink a GGUF here and update the path.
     model = "/srv/ragtag/models/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf";

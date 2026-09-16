@@ -31,7 +31,7 @@
   networking.networkmanager.enable = true;
 
   services.ragtag = {
-    enable = true;
+    enable = false;
     role = "node";
     # mDNS discovery is preferred on the LAN; these are tunnel fallbacks.
     coordinator = "127.0.0.1:50051";
