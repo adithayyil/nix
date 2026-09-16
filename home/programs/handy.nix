@@ -5,6 +5,8 @@
 }:
 
 let
+  handy = pkgs.callPackage ../../pkgs/handy { };
+
   # Seed only — Handy rewrites this store, so home-manager can't own it after
   # first run. handy_keys reads evdev directly (push-to-talk on Wayland) and
   # needs `input` + /dev/uinput (profiles/desktop/udev.nix).
@@ -19,7 +21,8 @@ let
         autostart_enabled = false;
         audio_feedback = true;
         sound_theme = "pop";
-        overlay_style = "none";
+        overlay_style = "minimal";
+        overlay_position = "bottom";
         paste_method = "ctrl_shift_v";
         clipboard_handling = "copy_to_clipboard";
         selected_model = "handy-computer/canary-180m-flash-gguf/canary-180m-flash-Q8_0.gguf";
@@ -40,9 +43,9 @@ let
   );
 in
 {
-  home.packages = with pkgs; [
+  home.packages = [
     handy
-    wtype
+    pkgs.wtype
   ];
 
   home.activation.handySettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
