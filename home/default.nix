@@ -18,6 +18,7 @@ in
     ./desktop/sway.nix
     ./programs/foot.nix
     ./programs/fuzzel.nix
+    ./programs/handy.nix
     ./programs/tmux.nix
     ./programs/mako.nix
     ./programs/git.nix

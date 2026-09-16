@@ -155,6 +155,9 @@ in
 
         "${mod}+Shift+a" = "exec ${config.home.homeDirectory}/.config/sway/audio_switcher.sh";
 
+        # Fallback toggle if Handy's evdev backend fails to init.
+        "${mod}+Shift+period" = "exec pkill -USR2 -f '^handy'";
+
         # "XF86WakeUp" = "exec stt toggle";
       };
 
@@ -162,6 +165,7 @@ in
         { command = "mako"; }
         { command = "waybar"; }
         { command = "swayidle"; }
+        { command = "handy --start-hidden"; }
       ];
     };
 
