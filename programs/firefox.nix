@@ -20,8 +20,6 @@
 
       "geo.enabled" = false;
 
-      "media.navigator.enabled" = false;
-
       "toolkit.telemetry.enabled" = false;
       "toolkit.telemetry.unified" = false;
       "toolkit.telemetry.archive.enabled" = false;
