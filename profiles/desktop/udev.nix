@@ -4,8 +4,12 @@
   users.users.adi.extraGroups = [
     "plugdev"
     "input"
+    "uinput"
   ];
   users.groups.plugdev = { };
+
+  # For Handy's evdev backend (grabs keyboards, re-injects via /dev/uinput).
+  hardware.uinput.enable = true;
 
   services.udev.packages = [
     pkgs.stlink
