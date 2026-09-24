@@ -37,6 +37,13 @@
         IdentityFile = "~/.ssh/git";
         IdentitiesOnly = "yes";
       };
+
+      "vel" = {
+        HostName = "max-velocity.uwaterloo.ca";
+        User = "athayyil";
+        IdentityFile = "~/.ssh/vel";
+        IdentitiesOnly = "yes";
+      };
     };
   };
 }
