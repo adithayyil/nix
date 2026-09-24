@@ -15,6 +15,14 @@ let
     audio-device=alsa/plughw:CARD=PCH,DEV=3
   '';
 
+  # laptop's internal speakers (ALC269 Analog = card 0 / device 0)
+  speakerConf = ''
+    vo=drm
+    drm-connector=HDMI-A-1
+    ao=alsa
+    audio-device=alsa/plughw:CARD=PCH,DEV=0
+  '';
+
   # raw PCM (no wav header) into the snapserver fifo; video still DRM on HDMI-A-1
   snapcastConf = ''
     vo=drm
@@ -41,6 +49,7 @@ in
 
   environment.etc."mpv-hdmi/mpv.conf".text = hdmiConf;
   environment.etc."mpv-snapcast/mpv.conf".text = snapcastConf;
+  environment.etc."mpv-speaker/mpv.conf".text = speakerConf;
 
   # mpv --ao=pcm feeds a fifo that snapserver reads back out over the LAN
   services.snapserver = {
