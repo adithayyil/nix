@@ -7,13 +7,13 @@
   copyDesktopItems,
   makeDesktopItem,
 }:
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "photogimp";
   version = "3.1";
   src = fetchFromGitHub {
     owner = "Diolinux";
     repo = "PhotoGIMP";
-    rev = version;
+    rev = finalAttrs.version;
     hash = "sha256-524lsDRmahWXXP9/cfk2ia+7K6xNFTdoYXO8UUsLP/o=";
   };
   nativeBuildInputs = [
@@ -78,4 +78,4 @@ stdenv.mkDerivation rec {
     maintainers = with maintainers; [ Yonnix ];
     platforms = platforms.linux;
   };
-}
+})
