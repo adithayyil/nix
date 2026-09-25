@@ -26,8 +26,6 @@
 
   nixpkgs.overlays = [ copyparty.overlays.default ];
 
-  networking.networkmanager.enable = true;
-
   services.ragtag = {
     enable = false;
     role = "both";
@@ -48,11 +46,6 @@
   environment.systemPackages = with pkgs; [
     htop
     ncdu
-  ];
-
-  nix.settings.trusted-users = [
-    "adi"
-    "root"
   ];
 
   # DO NOT CHANGE

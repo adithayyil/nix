@@ -5,6 +5,7 @@
 
 {
   networking.hostName = hostname;
+  networking.networkmanager.enable = true;
 
   time.timeZone = "America/Toronto";
 

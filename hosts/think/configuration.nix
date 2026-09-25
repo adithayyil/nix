@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   lib,
   sops-nix,
@@ -27,8 +26,6 @@
 
   # think's age key is at the user path instead of /var/lib/sops-nix/key.txt.
   sops.age.keyFile = lib.mkForce "/home/adi/.config/sops/age/keys.txt";
-
-  networking.networkmanager.enable = true;
 
   services.ragtag = {
     enable = false;
