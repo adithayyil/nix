@@ -59,7 +59,7 @@ let
     v:
     if v == null then
       "NULL"
-    else if builtins.isInt v then
+    else if lib.isInt v then
       toString v
     else
       sqlStr (toString v);
