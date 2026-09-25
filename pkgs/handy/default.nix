@@ -1,5 +1,5 @@
 {
-  pkgs,
+  handy,
   ...
 }:
 
@@ -11,7 +11,7 @@
 # 2. Map KEY_FN to the Fn modifier in the vendored handy-keys crate. Upstream
 #    only ever produces Modifiers::FN on macOS, so the Fn key can't be bound on
 #    Linux; the ThinkPad's "Extra Buttons" device does emit KEY_FN.
-pkgs.handy.overrideAttrs (old: {
+handy.overrideAttrs (old: {
   postPatch = (old.postPatch or "") + ''
     substituteInPlace src/styles/theme.css \
       --replace-fail '--light-color-text: #0f0f0f;' '--light-color-text: #575279;' \
