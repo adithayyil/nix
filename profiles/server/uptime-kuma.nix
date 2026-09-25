@@ -3,7 +3,7 @@
 let
   # Declarative Uptime Kuma monitors. Kuma has no NixOS options for these
   # (its state is only in kuma.db), so a oneshot reconciles them into the DB.
-  # type "http" -> url; type "port" -> hostname + port.
+  # type "http" -> url (+ optional method/headers/body); type "port" -> hostname + port.
   monitors = [
     {
       name = "store";
@@ -26,9 +26,14 @@ let
       url = "https://watch.mangoes.win";
     }
     {
+      # MCP Streamable HTTP: a plain GET is 406 by protocol, so probe with a
+      # JSON-RPC initialize POST (200).
       name = "flipp-mcp";
       type = "http";
       url = "https://flipp.adithayyil.com/mcp";
+      method = "POST";
+      headers = ''{"Accept":"application/json, text/event-stream","Content-Type":"application/json"}'';
+      body = ''{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"uptime-kuma","version":"1"}}}'';
     }
     {
       name = "status";
@@ -50,48 +55,71 @@ let
   ];
 
   sqlStr = v: "'" + lib.replaceStrings [ "'" ] [ "''" ] (toString v) + "'";
+  lit =
+    v:
+    if v == null then
+      "NULL"
+    else if builtins.isInt v then
+      toString v
+    else
+      sqlStr (toString v);
+
+  fieldsFor =
+    m:
+    {
+      type = m.type;
+      url = m.url or null;
+      hostname = m.hostname or null;
+      port = m.port or null;
+      method = m.method or "GET";
+      headers = m.headers or null;
+      body = m.body or null;
+      accepted_statuscodes_json = m.acceptedStatusCodes or ''["200-299"]'';
+      interval = m.interval or 60;
+      maxretries = m.maxretries or 0;
+      retry_interval = m.retryInterval or 60;
+      active = 1;
+      weight = 2000;
+      user_id = 1;
+    };
+
+  cols = [
+    "type"
+    "url"
+    "hostname"
+    "port"
+    "method"
+    "headers"
+    "body"
+    "accepted_statuscodes_json"
+    "interval"
+    "maxretries"
+    "retry_interval"
+    "active"
+    "weight"
+    "user_id"
+  ];
 
   monitorStmt =
     m:
     let
-      http = m.type == "http";
-      cols = [ "name" "type" ]
-        ++ (if http then [ "url" ] else [ "hostname" "port" ])
-        ++ [
-          "user_id"
-          "interval"
-          "maxretries"
-          "retry_interval"
-          "active"
-          "weight"
-          "accepted_statuscodes_json"
-          "method"
-        ];
-      vals = [
-        (sqlStr m.name)
-        (sqlStr m.type)
-      ]
-      ++ (if http then [ (sqlStr m.url) ] else [ (sqlStr m.hostname) (toString m.port) ])
-      ++ [
-        "1"
-        "60"
-        "0"
-        "60"
-        "1"
-        "2000"
-        (sqlStr ''["200-299"]'')
-        (sqlStr "GET")
-      ];
+      f = fieldsFor m;
+      vals = map (c: lit f.${c}) cols;
+      guard = lib.concatMapStringsSep " OR " (c: "(${c} IS NOT ${lit f.${c}})") cols;
+      sets = lib.concatMapStringsSep ", " (c: "${c} = ${lit f.${c}}") cols;
     in
     ''
-      INSERT INTO monitor (${lib.concatStringsSep ", " cols})
-      SELECT ${lib.concatStringsSep ", " vals}
+      INSERT INTO monitor (name, ${lib.concatStringsSep ", " cols})
+      SELECT ${lit m.name}, ${lib.concatStringsSep ", " vals}
       WHERE NOT EXISTS (SELECT 1 FROM monitor WHERE name = ${sqlStr m.name});
+      UPDATE monitor SET ${sets}
+      WHERE name = ${sqlStr m.name} AND (${guard});
     '';
 
   seedFile = pkgs.writeText "kuma-monitors.sql" ''
     PRAGMA busy_timeout=5000;
     ${lib.concatMapStrings monitorStmt monitors}
+    SELECT total_changes();
   '';
 in
 {
@@ -128,12 +156,9 @@ in
         sleep 2
       done
 
-      before=$(sqlite3 "$db" 'select count(*) from monitor;')
-      sqlite3 "$db" < ${seedFile}
-      after=$(sqlite3 "$db" 'select count(*) from monitor;')
-
-      if [ "$before" != "$after" ]; then
-        echo "inserted $((after - before)) monitor(s); restarting uptime-kuma"
+      changed=$(sqlite3 "$db" < ${seedFile} | tail -n1)
+      if [ "$changed" != "0" ]; then
+        echo "reconciled monitors ($changed row(s) changed); restarting uptime-kuma"
         systemctl restart uptime-kuma.service
       fi
     '';
