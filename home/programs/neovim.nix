@@ -41,7 +41,6 @@ in
         enable = true;
         formatOnSave = true;
         lspSignature.enable = true;
-        presets.angular-language-server.enable = true;
         servers.clangd = {
           enable = true;
           cmd = lib.mkForce [
