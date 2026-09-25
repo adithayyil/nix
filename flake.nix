@@ -1,5 +1,5 @@
 {
-  description = "nixos conf for think";
+  description = "NixOS + home-manager flake for think and meth";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -32,7 +32,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Private — see profiles/server/nix-conf.nix for netrc/token setup.
+    # Private inputs authenticate via common/sops.nix access-tokens.
     ragtag = {
       url = "github:adithayyil/ragtag";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -59,13 +59,14 @@
       ...
     }:
     let
+      system = "x86_64-linux";
+
       mkSystem =
-        configName: hostname:
+        host:
         nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
+          inherit system;
           specialArgs = {
             inherit
-              hostname
               copyparty
               sops-nix
               comin
@@ -73,27 +74,28 @@
               ragtag
               dense
               ;
+            hostname = host;
           };
           modules = [
-            ./hosts/${configName}/configuration.nix
+            ./hosts/${host}/configuration.nix
             ./modules/ragtag.nix
           ];
         };
     in
     {
       nixosConfigurations = {
-        think = mkSystem "think" "think";
-        meth = mkSystem "meth" "meth";
+        think = mkSystem "think";
+        meth = mkSystem "meth";
       };
 
       homeConfigurations."adi@think" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
-          system = "x86_64-linux";
+          inherit system;
           config.allowUnfree = true;
         };
         extraSpecialArgs = {
           pkgs-stable = import nixpkgs-stable {
-            system = "x86_64-linux";
+            inherit system;
             config.allowUnfree = true;
           };
         };
