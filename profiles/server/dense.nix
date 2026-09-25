@@ -1,10 +1,14 @@
 {
   config,
+  lib,
   pkgs,
   dense,
   ...
 }:
 
+let
+  densePkg = dense.packages.${pkgs.stdenv.hostPlatform.system}.dense;
+in
 {
   imports = [ dense.nixosModules.default ];
 
@@ -25,12 +29,8 @@
 
     script = ''
       cd /srv/dense
-      [ -e big.bin ] || ${
-        dense.packages.${pkgs.stdenv.hostPlatform.system}.dense
-      }/bin/dense-server gen big.bin 2G
-      [ -e small.bin ] || ${
-        dense.packages.${pkgs.stdenv.hostPlatform.system}.dense
-      }/bin/dense-server gen small.bin 4M
+      [ -e big.bin ] || ${lib.getExe' densePkg "dense-server"} gen big.bin 2G
+      [ -e small.bin ] || ${lib.getExe' densePkg "dense-server"} gen small.bin 4M
     '';
 
     serviceConfig = {
