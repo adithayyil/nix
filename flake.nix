@@ -42,6 +42,13 @@
       url = "git+https://github.com/adithayyil/dense.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Pinned rev deliberately: hermes is Tier 2 on NixOS and comin auto-deploys
+    # meth, so upstream main must not reach the server unvetted.
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent/59004a62356f3a4697ab0fe8ad5086d2b405e2a6";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -77,6 +84,7 @@
               flipp-mcp
               ragtag
               dense
+              hermes-agent
               ;
             hostname = host;
           };

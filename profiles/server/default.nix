@@ -16,5 +16,6 @@
     ./uptime-kuma.nix
     ./watch.nix
     ./dense.nix
+    ./hermes.nix
   ];
 }
