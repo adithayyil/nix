@@ -46,27 +46,31 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       nixpkgs-stable,
       home-manager,
-      sops-nix,
-      copyparty,
-      nvf,
-      comin,
-      flipp-mcp,
-      ragtag,
-      dense,
       ...
-    }:
+    }@inputs:
     let
       system = "x86_64-linux";
+
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
+
+      pkgs-stable = import nixpkgs-stable {
+        inherit system;
+        config.allowUnfree = true;
+      };
 
       mkSystem =
         host:
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit
+            inherit (inputs)
               copyparty
               sops-nix
               comin
@@ -83,24 +87,20 @@
         };
     in
     {
+      formatter.${system} = pkgs.nixfmt;
+
       nixosConfigurations = {
         think = mkSystem "think";
         meth = mkSystem "meth";
       };
 
+      checks.${system}.home = self.homeConfigurations."adi@think".activationPackage;
+
       homeConfigurations."adi@think" = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-        };
-        extraSpecialArgs = {
-          pkgs-stable = import nixpkgs-stable {
-            inherit system;
-            config.allowUnfree = true;
-          };
-        };
+        inherit pkgs;
+        extraSpecialArgs = { inherit pkgs-stable; };
         modules = [
-          nvf.homeManagerModules.default
+          inputs.nvf.homeManagerModules.default
           ./home
         ];
       };
