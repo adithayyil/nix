@@ -45,7 +45,10 @@ in
   ];
 
   # access to /dev/dri (projector KMS) and /dev/snd (HDMI audio)
-  users.users.adi.extraGroups = [ "video" "audio" ];
+  users.users.adi.extraGroups = [
+    "video"
+    "audio"
+  ];
 
   environment.etc."mpv-hdmi/mpv.conf".text = hdmiConf;
   environment.etc."mpv-snapcast/mpv.conf".text = snapcastConf;

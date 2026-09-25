@@ -1,4 +1,9 @@
-{ config, pkgs, dense, ... }:
+{
+  config,
+  pkgs,
+  dense,
+  ...
+}:
 
 {
   imports = [ dense.nixosModules.default ];

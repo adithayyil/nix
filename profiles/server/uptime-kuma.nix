@@ -64,24 +64,22 @@ let
     else
       sqlStr (toString v);
 
-  fieldsFor =
-    m:
-    {
-      type = m.type;
-      url = m.url or null;
-      hostname = m.hostname or null;
-      port = m.port or null;
-      method = m.method or "GET";
-      headers = m.headers or null;
-      body = m.body or null;
-      accepted_statuscodes_json = m.acceptedStatusCodes or ''["200-299"]'';
-      interval = m.interval or 60;
-      maxretries = m.maxretries or 0;
-      retry_interval = m.retryInterval or 60;
-      active = 1;
-      weight = 2000;
-      user_id = 1;
-    };
+  fieldsFor = m: {
+    type = m.type;
+    url = m.url or null;
+    hostname = m.hostname or null;
+    port = m.port or null;
+    method = m.method or "GET";
+    headers = m.headers or null;
+    body = m.body or null;
+    accepted_statuscodes_json = m.acceptedStatusCodes or ''["200-299"]'';
+    interval = m.interval or 60;
+    maxretries = m.maxretries or 0;
+    retry_interval = m.retryInterval or 60;
+    active = 1;
+    weight = 2000;
+    user_id = 1;
+  };
 
   cols = [
     "type"
