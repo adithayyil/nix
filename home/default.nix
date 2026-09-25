@@ -6,7 +6,7 @@
 }:
 
 let
-  davinci = pkgs.callPackage ../pkgs/davinci-resolve { inherit pkgs-stable; };
+  davinci = pkgs.callPackage ../pkgs/davinci-resolve { pkgsStable = pkgs-stable; };
   vesktop = pkgs.callPackage ../pkgs/vesktop { };
   photogimp = pkgs.callPackage ../pkgs/photogimp { };
   spotify = pkgs.callPackage ../pkgs/spotify { };
