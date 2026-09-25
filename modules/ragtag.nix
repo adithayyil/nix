@@ -8,8 +8,10 @@
 
 let
   cfg = config.services.ragtag;
-  ragtagPkg = ragtag.packages.${pkgs.system}.default;
-  llamaRpcPkg = ragtag.packages.${pkgs.system}.llama-cpp-rpc;
+  system = pkgs.stdenv.hostPlatform.system;
+  ragtagPkg = ragtag.packages.${system}.default;
+  llamaRpcPkg = ragtag.packages.${system}.llama-cpp-rpc;
+  portOf = addr: lib.toInt (lib.last (lib.splitString ":" addr));
 in
 {
   options.services.ragtag = {
@@ -236,12 +238,12 @@ in
 
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall (
       lib.optionals (cfg.role == "coordinator" || cfg.role == "both") [
-        (lib.toInt (lib.last (lib.splitString ":" cfg.grpc)))
-        (lib.toInt (lib.last (lib.splitString ":" cfg.http)))
+        (portOf cfg.grpc)
+        (portOf cfg.http)
       ]
       ++ lib.optionals (cfg.role == "node" || cfg.role == "both") [
-        (lib.toInt (lib.last (lib.splitString ":" cfg.rpcAddr)))
-        (lib.toInt (lib.last (lib.splitString ":" cfg.listen)))
+        (portOf cfg.rpcAddr)
+        (portOf cfg.listen)
       ]
     );
 
@@ -262,38 +264,37 @@ in
         User = cfg.user;
         Group = cfg.group;
         WorkingDirectory = cfg.dataDir;
-        ExecStart =
-          let
-            listenHost = lib.head (lib.splitString ":" cfg.grpc);
-            listenPort = lib.last (lib.splitString ":" cfg.grpc);
-            httpHost = lib.head (lib.splitString ":" cfg.http);
-            httpPort = lib.last (lib.splitString ":" cfg.http);
-          in
-          lib.concatStringsSep " " (
-            [
-              "${cfg.package}/bin/ragtag-coordinator"
-              "--grpc"
-              "${listenHost}:${listenPort}"
-              "--http"
-              "${httpHost}:${httpPort}"
-              "--hostname"
-              cfg.hostname
-              "--advertise-host"
-              cfg.advertiseHost
-              "--total-layers"
-              (toString cfg.totalLayers)
-              "--bytes-per-layer"
-              (toString cfg.bytesPerLayer)
-              "--llama-server-binary"
-              cfg.llamaServerBinary
-              "--llama-host"
-              cfg.llamaHost
-              "--llama-port"
-              (toString cfg.llamaPort)
-            ]
-            ++ lib.optional (cfg.model != null) "--model ${cfg.model}"
-            ++ lib.optional (cfg.llamaNgpuLayers != null) "--llama-n-gpu-layers ${cfg.llamaNgpuLayers}"
-          );
+        ExecStart = lib.escapeShellArgs (
+          [
+            "${cfg.package}/bin/ragtag-coordinator"
+            "--grpc"
+            cfg.grpc
+            "--http"
+            cfg.http
+            "--hostname"
+            cfg.hostname
+            "--advertise-host"
+            cfg.advertiseHost
+            "--total-layers"
+            (toString cfg.totalLayers)
+            "--bytes-per-layer"
+            (toString cfg.bytesPerLayer)
+            "--llama-server-binary"
+            cfg.llamaServerBinary
+            "--llama-host"
+            cfg.llamaHost
+            "--llama-port"
+            (toString cfg.llamaPort)
+          ]
+          ++ lib.optionals (cfg.model != null) [
+            "--model"
+            cfg.model
+          ]
+          ++ lib.optionals (cfg.llamaNgpuLayers != null) [
+            "--llama-n-gpu-layers"
+            cfg.llamaNgpuLayers
+          ]
+        );
         Restart = "on-failure";
       };
     };
@@ -323,7 +324,7 @@ in
         User = cfg.user;
         Group = cfg.group;
         WorkingDirectory = cfg.dataDir;
-        ExecStart = lib.concatStringsSep " " (
+        ExecStart = lib.escapeShellArgs (
           [
             "${cfg.package}/bin/ragtag-node"
             "--coordinator"
@@ -337,11 +338,26 @@ in
             "--hostname"
             cfg.hostname
           ]
-          ++ lib.optional (cfg.nodeId != "") "--node-id ${cfg.nodeId}"
-          ++ lib.optional (cfg.freeRamBytes != null) "--free-ram-bytes ${toString cfg.freeRamBytes}"
-          ++ lib.optional (cfg.tokensPerSec != null) "--tokens-per-sec ${toString cfg.tokensPerSec}"
-          ++ lib.optional cfg.llamaRpcServer "--llama-rpc-server llama-rpc-server"
-          ++ lib.optional cfg.llamaRpcServer "--llama-device ${cfg.llamaDevice}"
+          ++ lib.optionals (cfg.nodeId != "") [
+            "--node-id"
+            cfg.nodeId
+          ]
+          ++ lib.optionals (cfg.freeRamBytes != null) [
+            "--free-ram-bytes"
+            (toString cfg.freeRamBytes)
+          ]
+          ++ lib.optionals (cfg.tokensPerSec != null) [
+            "--tokens-per-sec"
+            (toString cfg.tokensPerSec)
+          ]
+          ++ lib.optionals cfg.llamaRpcServer [
+            "--llama-rpc-server"
+            "llama-rpc-server"
+          ]
+          ++ lib.optionals cfg.llamaRpcServer [
+            "--llama-device"
+            cfg.llamaDevice
+          ]
         );
         Restart = "on-failure";
       };
@@ -368,17 +384,25 @@ in
         Group = cfg.group;
         Restart = "always";
         RestartSec = 10;
-        ExecStart = lib.concatStringsSep " " [
+        ExecStart = lib.escapeShellArgs [
           "${pkgs.autossh}/bin/autossh"
-          "-M 0"
-          "-o ServerAliveInterval=30"
-          "-o ServerAliveCountMax=3"
-          "-o ExitOnForwardFailure=yes"
+          "-M"
+          "0"
+          "-o"
+          "ServerAliveInterval=30"
+          "-o"
+          "ServerAliveCountMax=3"
+          "-o"
+          "ExitOnForwardFailure=yes"
           "-N"
-          "-L 127.0.0.1:${toString cfg.tunnel.localGrpc}:${cfg.coordinator}"
-          "-L 127.0.0.1:${toString cfg.tunnel.localHttp}:127.0.0.1:3000"
-          "-R 127.0.0.1:${toString cfg.tunnel.reverseRpc}:127.0.0.1:${lib.last (lib.splitString ":" cfg.rpcAddr)}"
-          "-R 127.0.0.1:${toString cfg.tunnel.reverseRing}:127.0.0.1:${lib.last (lib.splitString ":" cfg.listen)}"
+          "-L"
+          "127.0.0.1:${toString cfg.tunnel.localGrpc}:${cfg.coordinator}"
+          "-L"
+          "127.0.0.1:${toString cfg.tunnel.localHttp}:127.0.0.1:${toString (portOf cfg.http)}"
+          "-R"
+          "127.0.0.1:${toString cfg.tunnel.reverseRpc}:127.0.0.1:${toString (portOf cfg.rpcAddr)}"
+          "-R"
+          "127.0.0.1:${toString cfg.tunnel.reverseRing}:127.0.0.1:${toString (portOf cfg.listen)}"
           cfg.tunnel.coordinatorSsh
         ];
       };
