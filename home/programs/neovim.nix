@@ -76,9 +76,9 @@ in
       # ─── UI ─────────────────────────────────────────────────
       statusline.lualine = {
         enable = true;
-        icons.enable = false;
         setupOpts = {
           options = {
+            icons_enabled = false;
             section_separators = {
               left = "";
               right = "";
