@@ -6,10 +6,10 @@
 }:
 
 let
-  davinci = import ../pkgs/davinci-resolve { inherit pkgs-stable; };
-  vesktop = import ../pkgs/vesktop { inherit pkgs; };
+  davinci = pkgs.callPackage ../pkgs/davinci-resolve { inherit pkgs-stable; };
+  vesktop = pkgs.callPackage ../pkgs/vesktop { };
   photogimp = pkgs.callPackage ../pkgs/photogimp { };
-  spotify = import ../pkgs/spotify { inherit pkgs; };
+  spotify = pkgs.callPackage ../pkgs/spotify { };
   space = pkgs.callPackage ../pkgs/space { };
   machine0 = pkgs.callPackage ../pkgs/machine0 { };
 in
@@ -23,7 +23,6 @@ in
     ./programs/mako.nix
     ./programs/git.nix
     ./programs/ssh.nix
-    ./programs/zed.nix
     ./programs/neovim.nix
     ./programs/opencode.nix
     ./programs/zathura.nix
@@ -31,7 +30,7 @@ in
     ./shell/bash.nix
   ];
 
-  # spotify-adblock needs config.toml; ponytail: user config wins, this is the fallback
+  # spotify-adblock needs config.toml; user config wins, this is the fallback
   xdg.configFile."spotify-adblock/config.toml".source = spotify.adblockConfig;
 
   home.username = "adi";
@@ -104,15 +103,14 @@ in
       hyprshot
       pulseaudio
       libnotify
-    ])
-    ++ [
+
       vesktop
       photogimp
       spotify
       davinci
       space
       machine0
-    ]
+    ])
     ++ lib.mapAttrsToList (name: src: pkgs.writeShellScriptBin name (builtins.readFile src)) {
       "ff-ext" = ../scripts/ff-ext.sh;
       "audio-cycle" = ../scripts/audio_switcher.sh;
