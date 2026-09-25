@@ -157,8 +157,6 @@ in
 
         # Fallback toggle if Handy's evdev backend fails to init.
         "${mod}+Shift+period" = "exec pkill -USR2 -f '^handy'";
-
-        # "XF86WakeUp" = "exec stt toggle";
       };
 
       startup = [
