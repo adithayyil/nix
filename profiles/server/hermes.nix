@@ -49,4 +49,9 @@
     restart = "always";
     restartSec = 5;
   };
+
+  # addToSystemPackages points the interactive CLI at the 2770 service state
+  # dir. The module only wires host users into the service group in container
+  # mode, so native mode needs the group membership declared here.
+  users.users.adi.extraGroups = [ config.services.hermes-agent.group ];
 }
