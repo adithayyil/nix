@@ -12,6 +12,7 @@ let
   spotify = pkgs.callPackage ../pkgs/spotify { };
   space = pkgs.callPackage ../pkgs/space { };
   machine0 = pkgs.callPackage ../pkgs/machine0 { };
+  open-code-review = pkgs.callPackage ../pkgs/open-code-review { };
 in
 {
   imports = [
@@ -66,6 +67,7 @@ in
       claude-code
       github-copilot-cli
       devin-cli
+      open-code-review
 
       # nix tools
       nixfmt
