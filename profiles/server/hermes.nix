@@ -1,9 +1,19 @@
 {
   config,
+  lib,
+  pkgs,
   hermes-agent,
   ...
 }:
 
+let
+  signalPort = 8280;
+
+  # Account comes from the sops env at runtime, so it stays out of the store.
+  signalCliDaemon = pkgs.writeShellScript "signal-cli-hermes" ''
+    exec ${lib.getExe pkgs.signal-cli} -a "$SIGNAL_ACCOUNT" daemon --http 127.0.0.1:${toString signalPort}
+  '';
+in
 {
   imports = [ hermes-agent.nixosModules.default ];
 
@@ -42,6 +52,8 @@
       };
     };
 
+    environment.SIGNAL_HTTP_URL = "http://127.0.0.1:${toString signalPort}";
+
     environmentFiles = [ config.sops.secrets."hermes/env".path ];
 
     workingDirectory = "/var/lib/hermes/workspace";
@@ -50,8 +62,31 @@
     restartSec = 5;
   };
 
-  # addToSystemPackages points the interactive CLI at the 2770 service state
-  # dir. The module only wires host users into the service group in container
-  # mode, so native mode needs the group membership declared here.
+  # Link the account once, with this unit stopped.
+  systemd.services.signal-cli = {
+    description = "signal-cli daemon for hermes";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+
+    environment.XDG_DATA_HOME = "/var/lib";
+
+    serviceConfig = {
+      User = "hermes";
+      Group = "hermes";
+      StateDirectory = "signal-cli";
+      EnvironmentFile = config.sops.secrets."hermes/env".path;
+      ExecStart = signalCliDaemon;
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+  };
+
+  systemd.services.hermes-agent = {
+    wants = [ "signal-cli.service" ];
+    after = [ "signal-cli.service" ];
+  };
+
+  # the CLI runs as `adi`, so give it the service group.
   users.users.adi.extraGroups = [ config.services.hermes-agent.group ];
 }
