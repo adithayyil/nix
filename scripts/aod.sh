@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Toggle always-on display: pauses swayidle (no dim/lock/DPMS) or resumes it.
+set -euo pipefail
 
-if [ "$(systemctl --user is-active swayidle.service)" = "active" ]; then
+if systemctl --user --quiet is-active swayidle.service; then
     systemctl --user stop swayidle.service
     brightnessctl -r
     swaymsg 'output * dpms on'
