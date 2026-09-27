@@ -27,8 +27,8 @@ resolve_imdb() {
 # imdb id -> chosen stream url
 pick_stream() {
   local streams choice
-  streams=$(curl -fsSL "$COMET_URL/stream/movie/$1.json")
-  [ "$(jq '.streams | length' <<<"$streams")" -gt 0 ] || die "no streams found"
+  streams=$(curl -fsSL "$COMET_URL/stream/movie/$1.json") || return 1
+  [ "$(jq '.streams | length' <<<"$streams")" -gt 0 ] || return 1
 
   # tab-separated "index<TAB>label"; fzf shows the label, we keep the index
   choice=$(
@@ -42,8 +42,8 @@ pick_stream() {
 
 # imdb id -> english subtitle url
 english_subs() {
-  curl -fsSL "$OPENSUBS/subtitles/movie/$1.json" 2>/dev/null \
-    | jq -r 'first(.subtitles[]? | select(.lang == "eng") | .url) // empty' || true
+  curl -fsSL "$OPENSUBS/subtitles/movie/$1.json" \
+    | jq -r 'first(.subtitles[]? | select(.lang == "eng") | .url) // empty'
 }
 
 main() {
@@ -51,13 +51,21 @@ main() {
   load_config
 
   local query="$*" imdb url subs subarg=()
-  imdb=$(resolve_imdb "$query") && [ -n "$imdb" ] || die "no match for: $query"
+  if ! imdb=$(resolve_imdb "$query"); then
+    die "metadata lookup failed for: $query"
+  fi
+  [ -n "$imdb" ] || die "no match for: $query"
 
-  url=$(pick_stream "$imdb")
+  if ! url=$(pick_stream "$imdb"); then
+    die "stream lookup failed"
+  fi
   [ -n "$url" ] || exit 0 # pickr cancelled
 
-  subs=$(english_subs "$imdb")
-  [ -n "$subs" ] && subarg=(--sub-file="$subs")
+  if ! subs=$(english_subs "$imdb"); then
+    echo "watch: subtitle lookup failed; continuing without subtitles" >&2
+    subs=""
+  fi
+  if [ -n "$subs" ]; then subarg=(--sub-file="$subs"); fi
 
   exec mpv "${subarg[@]}" --force-seekable=yes --title="$query" "$url"
     # z/Z shift subs, j cycles subs, # cycles audio
