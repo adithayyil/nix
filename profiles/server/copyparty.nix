@@ -9,7 +9,7 @@
     };
 
     settings = {
-      i = "0.0.0.0";
+      i = "127.0.0.1";
       p = 8080;
       shr = "/share";
       shr-adm = "adi";
