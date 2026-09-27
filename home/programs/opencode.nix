@@ -10,7 +10,9 @@ let
       const send = async (title: string, body: string, urgency = "normal") => {
         try {
           await $`notify-send -a opencode -u ''${urgency} ''${title} ''${body}`
-        } catch {}
+        } catch (error) {
+          console.error("opencode-notify:", error)
+        }
       }
 
       return {
