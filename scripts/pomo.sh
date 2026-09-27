@@ -6,12 +6,20 @@
 #   loops until Ctrl-C
 
 set -euo pipefail
+
+die() { echo "pomo: $*" >&2; exit 2; }
+is_pos_int() { [[ $1 =~ ^[0-9]+$ ]] && (( $1 > 0 )); }
+
 case $# in
   0) n=1;   work=25; brk=5  ;;
   1) n=$1;  work=25; brk=5  ;;
   2) n=1;   work=$1; brk=$2 ;;
   *) n=$1;  work=$2; brk=$3 ;;
 esac
+
+is_pos_int "$work" || die "work duration must be a positive integer"
+is_pos_int "$brk" || die "break duration must be a positive integer"
+[[ $n =~ ^[0-9]+$ ]] || die "session number must be a non-negative integer"
 
 break_screen() {  # fullscreen foot window, counts down brk, then exits
   ( sleep 0.3; swaymsg '[app_id=pomobreak] fullscreen enable' >/dev/null 2>&1 || true ) &
