@@ -12,7 +12,6 @@
     ];
     trusted-users = [
       "root"
-      "adi"
     ];
   };
 
