@@ -21,6 +21,9 @@ in
     enable = true;
     addToSystemPackages = true;
 
+    # Backend exposes the public /api/health probe used by uptime-kuma.
+    backend.mode = "serve";
+
     settings = {
       model = {
         provider = "opencode-go";

@@ -41,10 +41,21 @@ let
       url = "https://status.mangoes.win";
     }
     {
+      name = "hermes";
+      type = "http";
+      url = "http://127.0.0.1:9119/api/health";
+    }
+    {
       name = "ssh";
       type = "port";
       hostname = "127.0.0.1";
       port = 22;
+    }
+    {
+      name = "signal";
+      type = "port";
+      hostname = "127.0.0.1";
+      port = 8280;
     }
     {
       name = "snapcast";
