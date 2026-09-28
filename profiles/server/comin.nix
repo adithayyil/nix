@@ -20,6 +20,7 @@ in
   # server polls the repo and rebuilds itself locally on push to main.
   services.comin = {
     enable = true;
+    buildTimeout = 3600;
     postDeploymentCommand = reportStatus;
     remotes = [
       {
