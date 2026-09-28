@@ -46,7 +46,7 @@
     # Pinned rev deliberately: hermes is Tier 2 on NixOS and comin auto-deploys
     # meth, so upstream main must not reach the server unvetted.
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/59004a62356f3a4697ab0fe8ad5086d2b405e2a6";
+      url = "github:NousResearch/hermes-agent/34e09bff7861f18b8d1c52bf787d55b2fe30d1d4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

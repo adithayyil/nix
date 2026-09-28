@@ -27,8 +27,15 @@ in
     settings = {
       model = {
         provider = "opencode-go";
-        default = "opencode-go/space-bunny-free";
+        default = "opencode-go/longcat-2.5-preview-free";
       };
+
+      fallback_providers = [
+        {
+          provider = "opencode-go";
+          model = "space-bunny-free";
+        }
+      ];
 
       agent.max_turns = 100;
 
