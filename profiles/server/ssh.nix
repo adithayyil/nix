@@ -27,4 +27,12 @@
     maxretry = 5;
     bantime = "1h";
   };
+
+  programs.ssh.extraConfig = ''
+    Host vel
+      HostName max-velocity.uwaterloo.ca
+      User athayyil
+      IdentityFile ~/.ssh/vel
+      IdentitiesOnly yes
+  '';
 }
