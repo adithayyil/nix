@@ -12,11 +12,14 @@ in
 {
   imports = [ dense.nixosModules.default ];
 
+  sops.secrets."dense/token" = { };
+
   services.dense-server = {
     enable = true;
     host = "127.0.0.1";
     port = 8090;
     dataDir = "/srv/dense";
+    # root-owned, read via LoadCredential before privileges drop
     tokenFile = config.sops.secrets."dense/token".path;
   };
 

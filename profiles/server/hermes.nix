@@ -17,6 +17,8 @@ in
 {
   imports = [ hermes-agent.nixosModules.default ];
 
+  sops.secrets."hermes/env" = { };
+
   services.hermes-agent = {
     enable = true;
     addToSystemPackages = true;
@@ -64,6 +66,7 @@ in
 
     environment.SIGNAL_HTTP_URL = "http://127.0.0.1:${toString signalPort}";
 
+    # gateway keys, read via EnvironmentFile before privileges drop
     environmentFiles = [ config.sops.secrets."hermes/env".path ];
 
     workingDirectory = "/var/lib/hermes/workspace";

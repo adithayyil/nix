@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  sops.secrets."copyparty/adi".owner = "copyparty";
+
   services.copyparty = {
     enable = true;
 

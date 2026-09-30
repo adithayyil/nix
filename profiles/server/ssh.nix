@@ -35,4 +35,9 @@
       IdentityFile ~/.ssh/vel
       IdentitiesOnly yes
   '';
+
+  sops.secrets."ssh/vel" = {
+    owner = "adi";
+    path = "/home/adi/.ssh/vel";
+  };
 }

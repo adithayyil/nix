@@ -15,6 +15,8 @@ let
   };
 in
 {
+  sops.secrets."cloudflared/credentials" = { };
+
   services.cloudflared = {
     enable = true;
     tunnels.${tunnelId} = {

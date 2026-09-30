@@ -17,6 +17,8 @@ let
   '';
 in
 {
+  sops.secrets."codeberg/status-token" = { };
+
   # server polls the repo and rebuilds itself locally on push to main.
   services.comin = {
     enable = true;
