@@ -27,6 +27,7 @@ in
     ./programs/ssh.nix
     ./programs/neovim.nix
     ./programs/opencode.nix
+    ./programs/pi.nix
     ./programs/zathura.nix
     ./programs/kanshi.nix
     ./shell/bash.nix
