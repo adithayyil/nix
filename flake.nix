@@ -109,6 +109,7 @@
         extraSpecialArgs = { inherit pkgs-stable; };
         modules = [
           inputs.nvf.homeManagerModules.default
+          inputs.sops-nix.homeManagerModules.default
           ./home
         ];
       };

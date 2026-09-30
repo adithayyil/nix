@@ -16,6 +16,7 @@ let
 in
 {
   imports = [
+    ./sops.nix
     ./desktop/sway.nix
     ./programs/foot.nix
     ./programs/fuzzel.nix
