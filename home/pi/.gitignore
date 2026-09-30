@@ -1,0 +1,9 @@
+*
+!.gitignore
+!settings.json
+!keybindings.json
+!models.json
+!themes
+!themes/**
+!prompts
+!prompts/**

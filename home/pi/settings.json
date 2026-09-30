@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "opencode-go",
+  "defaultTools": [
+    "+grep",
+    "+find",
+    "+ls"
+  ],
+  "packages": [
+    "npm:pi-mcp-adapter",
+    "npm:pi-subagents",
+    "npm:@diegopetrucci/pi-notify"
+  ]
+}
