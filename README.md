@@ -38,7 +38,9 @@ reports pass/fail to the commit status
 
 ### Secrets
 ```bash
-sops secrets/secrets.yaml  # Edit encrypted secrets (age keys required)
+sops secrets/meth.yaml     # Edit meth's encrypted secrets (age keys required)
+just rekey                 # Verify the files match .sops.yaml recipients
+just hooks                 # Block commits that would need `sops updatekeys`
 ```
 
 **Age keys**:
