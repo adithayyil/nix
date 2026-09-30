@@ -102,7 +102,29 @@
         meth = mkSystem "meth";
       };
 
-      checks.${system}.home = self.homeConfigurations."adi@think".activationPackage;
+      checks.${system} = {
+        home = self.homeConfigurations."adi@think".activationPackage;
+
+        # structural only, needs no decryption key
+        sops-files-parse =
+          pkgs.runCommand "sops-files-parse"
+            {
+              src = ./secrets;
+              nativeBuildInputs = [
+                pkgs.jq
+                pkgs.sops
+              ];
+            }
+            ''
+              for f in *.yaml; do
+                if [ "$(sops filestatus "$f" | jq -r .encrypted)" != true ]; then
+                  echo "secrets/$f is not a sops-encrypted document" >&2
+                  exit 1
+                fi
+              done
+              touch $out
+            '';
+      };
 
       homeConfigurations."adi@think" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
