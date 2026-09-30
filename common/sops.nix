@@ -1,12 +1,8 @@
-{ config, lib, ... }:
+{ config, ... }:
 
 {
-  sops.defaultSopsFile = ../secrets/secrets.yaml;
-  sops.age.keyFile = lib.mkDefault "/var/lib/sops-nix/key.txt";
-
-  sops.secrets."github/ragtag-token" = {
-    mode = "0400";
-  };
+  # both hosts fetch the private flake inputs
+  sops.secrets."github/ragtag-token".sopsFile = ../secrets/shared.yaml;
 
   sops.templates."access-tokens" = {
     path = "/etc/nix/access-tokens.conf";

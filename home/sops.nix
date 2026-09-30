@@ -4,15 +4,13 @@
 }:
 
 {
-  sops.defaultSopsFile = ../secrets/secrets.yaml;
+  sops.defaultSopsFile = ../secrets/think.yaml;
   sops.age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
 
-  sops.secrets."opencode/go-api-key".mode = "0400";
-
-  # for agents
+  # declaration only exists to feed the template below
+  sops.secrets."opencode/go-api-key" = { };
   sops.templates."agent-env" = {
     path = "${config.xdg.configHome}/agent.env";
-    mode = "0400";
     content = ''
       export OPENCODE_API_KEY=${config.sops.placeholder."opencode/go-api-key"}
     '';

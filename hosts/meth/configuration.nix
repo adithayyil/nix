@@ -26,6 +26,11 @@
 
   nixpkgs.overlays = [ copyparty.overlays.default ];
 
+  sops = {
+    defaultSopsFile = ../../secrets/meth.yaml;
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+  };
+
   services.ragtag = {
     enable = false;
     role = "both";

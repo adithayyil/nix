@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   sops-nix,
   ...
 }:
@@ -26,8 +25,10 @@
 
   nix.settings.trusted-users = [ "adi" ];
 
-  # think's age key is at the user path instead of /var/lib/sops-nix/key.txt.
-  sops.age.keyFile = lib.mkForce "/home/adi/.config/sops/age/keys.txt";
+  sops = {
+    defaultSopsFile = ../../secrets/think.yaml;
+    age.keyFile = "/home/adi/.config/sops/age/keys.txt";
+  };
 
   services.ragtag = {
     enable = false;

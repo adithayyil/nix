@@ -3,7 +3,15 @@ keys:
   - &think age1t6aywswz6kex9kgl9gvjd3z3d853wht6rlmv8rzyjdpq6gqvla3stehvp8
 
 creation_rules:
-  - path_regex: secrets/secrets\.yaml$
+  - path_regex: secrets/meth\.yaml$
+    key_groups:
+      - age:
+          - *meth
+  - path_regex: secrets/think\.yaml$
+    key_groups:
+      - age:
+          - *think
+  - path_regex: secrets/shared\.yaml$
     key_groups:
       - age:
           - *meth
