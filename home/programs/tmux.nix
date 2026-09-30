@@ -39,6 +39,10 @@ in
 
       set-option -g focus-events on
 
+      # for pi
+      set-option -g extended-keys on
+      set-option -g extended-keys-format csi-u
+
       set-option -sg escape-time 10
 
       set-option -g renumber-windows on
