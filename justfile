@@ -39,6 +39,10 @@ lint:
 rekey:
     ./scripts/sops-check.sh
 
+# Install the repo git hooks (once per clone)
+hooks:
+    git config core.hooksPath .githooks
+
 # Format all nix files
 fmt:
     find . -name '*.nix' -exec nixfmt {} +

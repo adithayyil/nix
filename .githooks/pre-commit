@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# block commits that leave a staged secrets file unencrypted to the .sops.yaml
+# recipients, since that only surfaces as a failed activation on the next push
+set -euo pipefail
+
+staged=$(git diff --cached --name-only --diff-filter=ACM -- .sops.yaml secrets/)
+[ -n "$staged" ] || exit 0
+
+exec "${0%/*}/../scripts/sops-check.sh"
