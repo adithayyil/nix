@@ -35,6 +35,10 @@ clean:
 lint:
     nix flake check
 
+# Check secrets are encrypted to the .sops.yaml recipients
+rekey:
+    ./scripts/sops-check.sh
+
 # Format all nix files
 fmt:
     find . -name '*.nix' -exec nixfmt {} +

@@ -123,6 +123,7 @@ in
       "watch" = ../scripts/watch/watch.sh;
       "pomo" = ../scripts/pomo.sh;
       "aod" = ../scripts/aod.sh;
+      "sops-check" = ../scripts/sops-check.sh;
     };
 
   xdg.enable = true;
