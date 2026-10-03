@@ -1,13 +1,37 @@
 {
   "defaultProvider": "opencode-go",
   "defaultTools": [
-    "+grep",
-    "+find",
-    "+ls"
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "find",
+    "ls"
   ],
   "packages": [
     "npm:pi-mcp-adapter",
-    "npm:pi-subagents",
-    "npm:@diegopetrucci/pi-notify"
-  ]
+    "npm:@diegopetrucci/pi-notify",
+    "npm:pi-web-search",
+    "git:github.com/HazAT/pi-interactive-subagents",
+    "npm:pi-observational-memory",
+    "npm:pi-provider-kiro"
+  ],
+  "lastChangelogVersion": "0.85.1",
+  "editorPaddingX": 3,
+  "tuiMode": "fullscreen",
+  "theme": "light",
+  "defaultModel": "deepseek-v4.1-flash",
+  "fullscreenScrollbar": "auto",
+  "hideThinkingBlock": true,
+  "observational-memory": {
+    "model": {
+      "provider": "opencode-go",
+      "id": "glm-5.3-flash",
+      "thinking": "off"
+    },
+    "observeAfterTokens": 20000,
+    "reflectAfterTokens": 40000,
+    "observationsPoolMaxTokens": 10000
+  }
 }
