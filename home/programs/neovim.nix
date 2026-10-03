@@ -33,6 +33,7 @@ in
         signcolumn = "yes";
         splitright = true;
         splitbelow = true;
+        conceallevel = 2;
         guicursor = "n-v-c-i-ci-ve:block,r-cr:hor20,o:hor50";
       };
 
@@ -184,6 +185,20 @@ in
       utility.motion.flash-nvim.enable = true;
       utility.surround.enable = true;
       utility.undotree.enable = true;
+
+      # ─── Notes ──────────────────────────────────────────────
+      notes.obsidian = {
+        enable = true;
+        setupOpts = {
+          workspaces = [
+            {
+              name = "pen";
+              path = "~/pen";
+            }
+          ];
+          legacy_commands = false;
+        };
+      };
 
       # ─── Git ────────────────────────────────────────────────
       git = {
