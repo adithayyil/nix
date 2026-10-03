@@ -1,9 +1,12 @@
 *
 !.gitignore
 !settings.json
+!web-search.json
 !keybindings.json
 !models.json
 !themes
 !themes/**
 !prompts
 !prompts/**
+!agents
+!agents/**
