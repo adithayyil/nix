@@ -12,7 +12,7 @@
   "packages": [
     "npm:pi-mcp-adapter",
     "npm:@diegopetrucci/pi-notify",
-    "npm:pi-web-search",
+    "npm:pi-web-access",
     "npm:pi-observational-memory",
     "npm:pi-subagents",
     "npm:pi-provider-kiro"
