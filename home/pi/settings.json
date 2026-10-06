@@ -13,8 +13,8 @@
     "npm:pi-mcp-adapter",
     "npm:@diegopetrucci/pi-notify",
     "npm:pi-web-search",
-    "git:github.com/HazAT/pi-interactive-subagents",
     "npm:pi-observational-memory",
+    "npm:pi-subagents",
     "npm:pi-provider-kiro"
   ],
   "lastChangelogVersion": "0.85.1",
