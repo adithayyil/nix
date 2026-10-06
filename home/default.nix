@@ -124,6 +124,7 @@ in
       "pomo" = ../scripts/pomo.sh;
       "aod" = ../scripts/aod.sh;
       "sops-check" = ../scripts/sops-check.sh;
+      "oc-switch" = ../scripts/oc-switch.sh;
     };
 
   xdg.enable = true;
