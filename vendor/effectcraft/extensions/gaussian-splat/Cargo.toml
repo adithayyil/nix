@@ -1,0 +1,15 @@
+[package]
+name = "effectcraft-gaussian-splat"
+description = "Gaussian-splatting renderer: loads 3DGS .ply and .splat captures and renders them into a layer (EWA projection, Mip anti-aliasing, depth-sorted alpha compositing)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+effectcraft-effects = { workspace = true }
+rayon = { workspace = true }
+log = { workspace = true }

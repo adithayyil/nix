@@ -13,6 +13,7 @@ let
   space = pkgs.callPackage ../pkgs/space { };
   machine0 = pkgs.callPackage ../pkgs/machine0 { };
   open-code-review = pkgs.callPackage ../pkgs/open-code-review { };
+  effectcraft = pkgs.callPackage ../pkgs/effectcraft { };
 in
 {
   imports = [
@@ -89,6 +90,7 @@ in
       art
       figma-linux
       obs-studio
+      effectcraft
 
       # gaming
       lumafly
