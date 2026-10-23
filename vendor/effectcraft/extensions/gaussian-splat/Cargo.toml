@@ -13,3 +13,5 @@ workspace = true
 effectcraft-effects = { workspace = true }
 rayon = { workspace = true }
 log = { workspace = true }
+image = { workspace = true }
+tract-onnx = "0.23.9"

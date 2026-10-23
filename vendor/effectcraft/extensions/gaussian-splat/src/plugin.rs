@@ -14,6 +14,7 @@ use effectcraft_effects::plugin::{EffectPlugin, PluginFrame, PluginManifest, Plu
 
 use crate::camera::{Camera, Up};
 use crate::loader::{Gaussians, load};
+use crate::predict;
 use crate::render::{Blend, Frame, Options, render_over};
 
 const ID: &str = "org.effectcraft.gaussian-splat";
@@ -36,7 +37,9 @@ fn manifest() -> PluginManifest {
                       EWA projection, Mip anti-aliasing, depth-sorted alpha compositing."
             .to_string(),
         params: vec![
-            p("file", "Capture", PluginParamKind::File { filters: vec!["ply".into(), "splat".into()] }),
+            p("file", "Capture", PluginParamKind::File { filters: vec!["ply".into(), "splat".into(), "png".into(), "jpg".into(), "jpeg".into(), "webp".into()] }),
+            p("turn3d", "Turn to 3D", PluginParamKind::Checkbox { default: false }),
+            p("export_ply", "Export .ply next to image", PluginParamKind::Checkbox { default: false }),
             p(
                 "fov",
                 "Field of View",
@@ -109,6 +112,8 @@ struct Entry {
     mtime: Option<std::time::SystemTime>,
     len: u64,
     splats: Arc<Gaussians>,
+    /// Set once the reconstructed ply has been written for this version of the source.
+    exported: bool,
 }
 
 fn cache() -> &'static Mutex<HashMap<PathBuf, Entry>> {
@@ -137,8 +142,65 @@ fn capture(path: &Path) -> Result<Arc<Gaussians>, String> {
     {
         guard.remove(&k);
     }
-    guard.insert(path.to_path_buf(), Entry { mtime, len, splats: Arc::clone(&splats) });
+    guard.insert(path.to_path_buf(), Entry { mtime, len, splats: Arc::clone(&splats), exported: false });
     Ok(splats)
+}
+
+/// The capture reconstructed from an image, and the export toggle's effect on it.
+///
+/// Reconstruction runs on the first draw after the image is picked (seconds: one forward pass
+/// of the U-Net on the CPU) and is cached by path, mtime and size, so keyframing afterwards is
+/// free. Ticking "Export .ply next to image" writes the raw-activation ply once per version of
+/// the source image, next to it.
+fn capture_image(path: &Path, export: bool) -> Result<Arc<Gaussians>, String> {
+    let meta = std::fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mtime = meta.modified().ok();
+    let len = meta.len();
+    let mut guard = cache().lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(e) = guard.get(path)
+        && e.len == len
+        && e.mtime == mtime
+    {
+        let needs_export = export && !e.exported;
+        let splats = Arc::clone(&e.splats);
+        if needs_export {
+            write_export(path)?;
+            if let Some(e) = guard.get_mut(path) {
+                e.exported = true;
+            }
+        }
+        return Ok(splats);
+    }
+    let rec = predict::reconstruct(path)?;
+    log::info!(
+        "gaussian splat: image reconstructed, {}/{} splats kept",
+        rec.kept,
+        predict::MODEL_SPLATS
+    );
+    let splats = Arc::new(rec.splats);
+    if guard.len() >= CACHE_SLOTS
+        && let Some(k) = guard.keys().next().cloned()
+    {
+        guard.remove(&k);
+    }
+    let exported = if export {
+        write_export(path)?;
+        true
+    } else {
+        false
+    };
+    guard.insert(path.to_path_buf(), Entry { mtime, len, splats: Arc::clone(&splats), exported });
+    Ok(splats)
+}
+
+/// Write the reconstructed ply next to its source image; the export re-runs the predictor for
+/// its raw activations (a cache of raw arrays would double the memory of every capture).
+fn write_export(source: &Path) -> Result<(), String> {
+    let rec = predict::reconstruct(source)?;
+    let out = predict::export_path(source);
+    predict::write_ply(&rec.raw, &out)?;
+    log::info!("gaussian splat: exported {}", out.display());
+    Ok(())
 }
 
 fn camera_from(params: &PluginParams, g: &Gaussians) -> Camera {
@@ -186,7 +248,20 @@ impl EffectPlugin for Splat {
 
     fn render(&self, frame: &mut PluginFrame, params: &PluginParams, _time: f64) -> Result<(), String> {
         let path = params.file("file")?;
-        let g = capture(Path::new(path))?;
+        let ext = Path::new(path)
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        let is_image = matches!(ext.as_str(), "png" | "jpg" | "jpeg" | "webp");
+        let g = if is_image {
+            if !params.b("turn3d") {
+                return Err("an image is selected: tick Turn to 3D to reconstruct it, or choose a .ply / .splat capture".to_string());
+            }
+            capture_image(Path::new(path), params.b("export_ply"))?
+        } else {
+            capture(Path::new(path))?
+        };
         let cam = camera_from(params, &g);
         let extent = g.extent().max(1e-6);
         let opts = Options {

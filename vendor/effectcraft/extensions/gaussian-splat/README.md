@@ -61,6 +61,33 @@ most 3DGS captures) are **+Y down**, some exporters flip it, and modelling tools
 Getting this wrong is the difference between an orbit and a barrel roll, so it is a parameter, not
 a hard-coded rotation.
 
+## Turn an image into 3D
+
+The **Capture** parameter also takes images (`.png` `.jpg` `.jpeg` `.webp`). Tick **Turn to 3D**
+and the layer renders the single-view reconstruction: the Splatter Image predictor (arXiv:2312.13134)
+— reconstruction as image-to-image translation, one U-Net pass emitting one Gaussian per pixel —
+run in-process through pure-Rust `tract-onnx`, no python, no network. Tick **Export .ply next to
+image** to also write the raw-activation reference-3DGS ply beside the source image (what the
+loader, Blender and the INRIA tooling read back).
+
+* The ONNX file is not bundled: put the authors' Objaverse-LVIS predictor exported once to ONNX
+  (with the source camera baked in) at `<data>/effectcraft/models/splatter_image_lvis.onnx`
+  (`$XDG_DATA_HOME`, default `~/.local/share`). The export recipe lives in `image2splat/export_onnx.py`.
+* No segmentation model: the foreground is the border-connected part of the image that is not
+  within 32 RGB of the border's own colour clusters (up to four — two-tone backgrounds happen),
+  or the alpha channel when the image already has real transparency. Photos on plain backgrounds
+  need nothing; cluttered scenes refuse with a message rather than reconstructing junk.
+* A reconstructed capture is rotated into the renderer's canonical orbit frame, so the front view
+  (the input camera's) is what the effect's defaults show; orbit away for the other sides.
+* Reconstructed captures are cached by path, mtime and size like parsed ones.
+* **Speed**: the tract EinSum declutter pass has a bug on the exported graph (a size-1 trailing
+  axis substitution), so the model runs typed-but-undecluttered: ~7.4 s a 128² forward pass in
+  release on the developer's machine, first frame after picking an image, then cached. With
+  decluttering fixed upstream this should drop several-fold.
+* **Back views are the model's guess**, not observations: the U-Net sees one photo, so orbiting
+  away shows the plausible completion it emitted — watch it before you sell it as the object's
+  other side.
+
 ## Performance (measured, not claimed)
 
 `cargo run --release -p effectcraft-gaussian-splat --example bench_splat -- <splats> <w> <h>`
@@ -111,6 +138,8 @@ image).
 ## Limits
 
 * **DC colour only** — no view-dependent highlights (above).
+* **Reconstruction quality is the model's** (arXiv:2312.13134), not this pipeline's: the serving,
+  preprocessing, ply writer and renderer are ours, the weights are the authors'.
 * **Per-frame global depth sort**, not a per-tile sort: the standard approximation for
   point-splat compositing. It is exact for the sorted-uniform case and can mis-order splats that
   interpenetrate; captures are surfaces, so this shows up rarely.

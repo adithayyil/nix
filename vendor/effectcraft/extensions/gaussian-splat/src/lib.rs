@@ -35,6 +35,7 @@
 pub mod camera;
 pub mod loader;
 pub mod plugin;
+pub mod predict;
 pub mod render;
 
 pub use camera::{Camera, Up};

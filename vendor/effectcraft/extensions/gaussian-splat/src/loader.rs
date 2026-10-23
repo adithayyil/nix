@@ -81,7 +81,7 @@ impl Gaussians {
     }
 
     /// Drop splats whose numbers are unusable (NaN/inf), so the renderer can trust the arrays.
-    fn sanitise(&mut self) {
+    pub(crate) fn sanitise(&mut self) {
         let n = self.pos.len();
         let mut keep = Vec::with_capacity(n);
         for i in 0..n {
