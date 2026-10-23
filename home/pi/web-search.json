@@ -1,5 +1,6 @@
 {
-  "provider": "openai",
+  "provider": "opencode-go",
+  "model": "gpt-6-luna",
   "openaiSearchProviders": ["opencode-go"],
   "openaiUseProviderBaseUrl": true,
   "openaiSearchModel": "gpt-6-luna",

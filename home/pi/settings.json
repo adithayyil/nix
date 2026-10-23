@@ -17,7 +17,7 @@
     "npm:pi-subagents",
     "npm:pi-provider-kiro"
   ],
-  "lastChangelogVersion": "0.85.1",
+  "lastChangelogVersion": "1.0.4",
   "editorPaddingX": 3,
   "tuiMode": "fullscreen",
   "theme": "light",
@@ -33,5 +33,14 @@
     "observeAfterTokens": 20000,
     "reflectAfterTokens": 40000,
     "observationsPoolMaxTokens": 10000
+  },
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "retry": {
+    "enabled": true,
+    "maxRetries": 10000,
+    "baseDelayMs": 2000,
+    "maxAgentDelayMs": 60000
   }
 }

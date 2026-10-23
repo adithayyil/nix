@@ -13,13 +13,23 @@ case "${1:-status}" in
       echo "Error: could not decrypt $1 key" >&2
       exit 1
     fi
-    # Update auth.json with the selected key
-    sed -i "s|\"key\": \"!sops decrypt.*\"|\"key\": \"$key\"|" "$AUTH_FILE"
+
+    if ! jq -e '."opencode-go".key | type == "string"' "$AUTH_FILE" >/dev/null; then
+      echo "Error: auth.json has no valid opencode-go key" >&2
+      exit 1
+    fi
+
+    tmp=$(mktemp "${AUTH_FILE}.tmp.XXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    jq --arg key "$key" '."opencode-go".key = $key' "$AUTH_FILE" >"$tmp"
+    mv "$tmp" "$AUTH_FILE"
+    trap - EXIT
     echo "Switched to $1. Restart pi to apply."
     ;;
   status)
-    current=$(sops decrypt "$SECRETS_FILE" --extract '["opencode"]["adi-1"]' 2>/dev/null)
-    if grep -q "$current" "$AUTH_FILE"; then
+    adi_1_key=$(sops decrypt "$SECRETS_FILE" --extract '["opencode"]["adi-1"]' 2>/dev/null)
+    current_key=$(jq -r '."opencode-go".key // empty' "$AUTH_FILE")
+    if [[ -n "$adi_1_key" && "$current_key" == "$adi_1_key" ]]; then
       echo "Current workspace: adi-1"
     else
       echo "Current workspace: adi-2"
