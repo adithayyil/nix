@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "effectcraft-cli"
   ];
 
-  cargoHash = "sha256-SnWi5jM6sLTxK2xGqMJW40ljH8HPrj9mWRH24eB2rFI=";
+  cargoHash = "sha256-amdM3dqY5x7IuArOzezBx7pRI94Ni1eUcwSZ0Xh04Vk=";
 
   # Snapshot, oracle and round-trip suites want fixtures and ffmpeg builds that
   # the build sandbox doesn't have.
