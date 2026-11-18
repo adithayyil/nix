@@ -21,9 +21,10 @@ let
       url = "https://stream.mangoes.win";
     }
     {
-      name = "watch script";
-      type = "http";
-      url = "https://watch.mangoes.win";
+      name = "aiostreams";
+      type = "port";
+      hostname = "127.0.0.1";
+      port = 3000;
     }
     {
       # MCP Streamable HTTP: a plain GET is 406 by protocol, so probe with a
@@ -56,12 +57,6 @@ let
       type = "port";
       hostname = "127.0.0.1";
       port = 8280;
-    }
-    {
-      name = "snapcast";
-      type = "port";
-      hostname = "127.0.0.1";
-      port = 1704;
     }
   ];
 
@@ -128,6 +123,10 @@ let
   seedFile = pkgs.writeText "kuma-monitors.sql" ''
     PRAGMA busy_timeout=5000;
     ${lib.concatMapStrings monitorStmt monitors}
+    UPDATE monitor SET active = 0 WHERE active = 1 AND (
+      (name = 'watch script' AND url = 'https://watch.mangoes.win') OR
+      (name = 'snapcast' AND hostname = '127.0.0.1' AND port = 1704)
+    );
     SELECT total_changes();
   '';
 in

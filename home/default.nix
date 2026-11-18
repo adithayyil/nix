@@ -122,7 +122,6 @@ in
       "audio-cycle" = ../scripts/audio_switcher.sh;
       "xhci-reset" = ../scripts/usb_reset.sh;
       "rawcp" = ../scripts/rawcp.sh;
-      "watch" = ../scripts/watch/watch.sh;
       "pomo" = ../scripts/pomo.sh;
       "aod" = ../scripts/aod.sh;
       "sops-check" = ../scripts/sops-check.sh;

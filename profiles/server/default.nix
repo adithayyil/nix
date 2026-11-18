@@ -13,7 +13,7 @@
     ./avahi.nix
     ./comin.nix
     ./uptime-kuma.nix
-    ./watch.nix
+    ./aiostreams.nix
     ./dense.nix
     ./hermes.nix
   ];

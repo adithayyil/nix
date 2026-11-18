@@ -7,7 +7,6 @@ let
     "vault.mangoes.win" = "http://localhost:80";
     "store.mangoes.win" = "http://localhost:8080";
     "status.mangoes.win" = "http://localhost:3001";
-    "watch.mangoes.win" = "http://localhost:80";
     "stream.mangoes.win" = "http://localhost:8000";
     "flipp.adithayyil.com" = "http://localhost:8081";
     "dense.mangoes.win" = "http://localhost:8090";

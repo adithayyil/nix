@@ -3,7 +3,7 @@ keys:
   - &think age1t6aywswz6kex9kgl9gvjd3z3d853wht6rlmv8rzyjdpq6gqvla3stehvp8
 
 creation_rules:
-  - path_regex: secrets/meth\.yaml$
+  - path_regex: secrets/(meth|aiostreams)\.yaml$
     key_groups:
       - age:
           - *meth
