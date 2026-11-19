@@ -14,8 +14,11 @@ in
     ports = [ "127.0.0.1:3000:3000" ];
     volumes = [ "${stateDir}:/app/data" ];
     environment = {
-      BASE_URL = "http://127.0.0.1:3000";
+      BASE_URL = "https://watch.mangoes.win";
       DATABASE_URI = "sqlite://./data/db.sqlite";
+      AIOSTREAMS_AUTH_REQUIRED = "true";
+      ALLOW_PRIVATE_URLS = "false";
+      JELLYFIN_PIN_SIGN_IN = "true";
     };
     environmentFiles = [ config.sops.secrets."aiostreams/env".path ];
   };
