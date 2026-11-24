@@ -31,6 +31,12 @@
     age.keyFile = "/var/lib/sops-nix/key.txt";
   };
 
+  services.watch-server = {
+    enable = true;
+    publish = true;
+    enableTorBox = true;
+  };
+
   services.ragtag = {
     enable = false;
     role = "both";

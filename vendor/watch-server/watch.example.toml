@@ -1,0 +1,29 @@
+# Container defaults. Without a container, bind to 127.0.0.1 and use a writable database path.
+listen = "0.0.0.0:8080"
+public_url = "http://127.0.0.1:8080/"
+database = "/data/watch.sqlite3"
+cinemeta = true
+# With WATCH_TORBOX_API_KEY set, search TorBox as well as configured addons.
+torbox_search = true
+max_relay_streams = 6
+upstream_timeout_seconds = 7
+
+[[users]]
+name = "owner"
+password_hash = "REPLACE_WITH_WATCH_SERVER_HASH_PASSWORD_OUTPUT"
+allow_downloads = false
+
+# Optional extra Stremio sources. Choose manifest for a public URL, or manifest_env
+# for a URL containing credentials. Set allow_private only for a trusted LAN addon.
+# [[addons]]
+# id = "my-source"
+# manifest_env = "MY_ADDON_MANIFEST"
+# allow_private = false
+
+[streams]
+limit = 24
+prefer_resolution = 1080
+prefer = ["web-dl", "h264", "avc"]
+exclude = []
+# max_resolution = 1080
+# max_size_mib = 8192

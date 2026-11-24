@@ -1,9 +1,9 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
   stateDir = "/var/lib/aiostreams";
 in
-{
+lib.mkIf (!config.services.watch-server.publish) {
   sops.secrets."aiostreams/env" = {
     sopsFile = ../../secrets/aiostreams.yaml;
     restartUnits = [ "podman-aiostreams.service" ];
