@@ -2,19 +2,16 @@
 
 let
   tunnelId = "b5601f71-3e24-45bd-b7ee-28656611c0ac";
-  watchServer = config.services.watch-server;
 
   ingress = {
     "vault.mangoes.win" = "http://localhost:80";
     "store.mangoes.win" = "http://localhost:8080";
     "status.mangoes.win" = "http://localhost:3001";
     "stream.mangoes.win" = "http://localhost:8000";
+    "watch.mangoes.win" = "http://127.0.0.1:3000";
     "flipp.adithayyil.com" = "http://localhost:8081";
     "dense.mangoes.win" = "http://localhost:8090";
     "ssh.mangoes.win" = "ssh://localhost:22";
-  }
-  // lib.optionalAttrs watchServer.publish {
-    ${watchServer.hostName} = "http://127.0.0.1:${toString watchServer.tunnelPort}";
   };
 in
 {

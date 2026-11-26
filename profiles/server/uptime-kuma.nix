@@ -1,12 +1,6 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ lib, pkgs, ... }:
 
 let
-  watch = config.services.watch-server;
   # Declarative Uptime Kuma monitors. Kuma has no NixOS options for these
   # (its state is only in kuma.db), so a oneshot reconciles them into the DB.
   # type "http" -> url (+ optional method/headers/body); type "port" -> hostname + port.
@@ -26,21 +20,12 @@ let
       type = "http";
       url = "https://stream.mangoes.win";
     }
-    (
-      if watch.publish then
-        {
-          name = "watch-server";
-          type = "http";
-          url = "http://127.0.0.1:${toString watch.port}/healthz";
-        }
-      else
-        {
-          name = "aiostreams";
-          type = "port";
-          hostname = "127.0.0.1";
-          port = watch.tunnelPort;
-        }
-    )
+    {
+      name = "aiostreams";
+      type = "port";
+      hostname = "127.0.0.1";
+      port = 3000;
+    }
     {
       # MCP Streamable HTTP: a plain GET is 406 by protocol, so probe with a
       # JSON-RPC initialize POST (200).
@@ -140,12 +125,9 @@ let
     ${lib.concatMapStrings monitorStmt monitors}
     UPDATE monitor SET active = 0 WHERE active = 1 AND (
       (name = 'watch script' AND url = 'https://watch.mangoes.win') OR
+      (name = 'watch-server' AND url = 'http://127.0.0.1:8092/healthz') OR
       (name = 'snapcast' AND hostname = '127.0.0.1' AND port = 1704)
     );
-    ${lib.optionalString watch.publish ''
-      UPDATE monitor SET active = 0
-      WHERE active = 1 AND name = 'aiostreams' AND hostname = '127.0.0.1' AND port = ${toString watch.tunnelPort};
-    ''}
     SELECT total_changes();
   '';
 in
