@@ -89,7 +89,7 @@ in
       nicotine-plus
 
       # creative
-      art
+      darktable
       figma-linux
       obs-studio
       effectcraft
@@ -104,7 +104,6 @@ in
       qbittorrent
       android-tools
       universal-android-debloater
-      exiftool
 
       # wl utilities
       brightnessctl
@@ -124,7 +123,6 @@ in
       "ff-ext" = ../scripts/ff-ext.sh;
       "audio-cycle" = ../scripts/audio_switcher.sh;
       "xhci-reset" = ../scripts/usb_reset.sh;
-      "rawcp" = ../scripts/rawcp.sh;
       "pomo" = ../scripts/pomo.sh;
       "aod" = ../scripts/aod.sh;
       "sops-check" = ../scripts/sops-check.sh;
