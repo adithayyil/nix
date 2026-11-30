@@ -151,7 +151,7 @@ in
         "XF86MonBrightnessDown" = "exec brightnessctl set 5%-";
         "XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
 
-        "${mod}+s" = "exec hyprshot -m region -o ~/img/ss/";
+        "${mod}+s" = "exec hyprshot -m region -o /tmp/ss";
         "${mod}+Shift+s" = "exec hyprshot -m region --clipboard-only";
 
         "${mod}+Shift+a" = "exec ${config.home.homeDirectory}/.config/sway/audio_switcher.sh";
