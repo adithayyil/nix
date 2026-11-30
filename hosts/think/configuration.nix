@@ -1,9 +1,23 @@
 {
+  config,
   pkgs,
   sops-nix,
   ...
 }:
 
+let
+  protonVpn = pkgs.callPackage ../../pkgs/proton-vpn { allowedUser = "adi"; };
+  kernel = config.boot.kernelPackages.kernel;
+  kernelModuleDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+  # BCC needs both the generated headers and the kernel source headers.
+  kernelHeaders = pkgs.symlinkJoin {
+    name = "proton-vpn-kernel-headers-${kernel.modDirVersion}";
+    paths = [
+      "${kernelModuleDir}/build"
+      "${kernelModuleDir}/source"
+    ];
+  };
+in
 {
   imports = [
     ./hardware.nix
@@ -49,10 +63,18 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    sops
-    proton-vpn
+  environment.systemPackages = [
+    pkgs.sops
+    protonVpn
   ];
+
+  services.dbus.packages = [ protonVpn.daemon ];
+  systemd.packages = [ protonVpn.daemon ];
+  systemd.services.${protonVpn.busName} = {
+    wantedBy = [ "multi-user.target" ];
+    path = [ pkgs.kmod ];
+    environment.BCC_KERNEL_SOURCE = "${kernelHeaders}";
+  };
 
   networking.firewall = {
     # for localsend
