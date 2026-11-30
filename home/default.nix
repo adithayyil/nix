@@ -14,6 +14,7 @@ let
   machine0 = pkgs.callPackage ../pkgs/machine0 { };
   open-code-review = pkgs.callPackage ../pkgs/open-code-review { };
   effectcraft = pkgs.callPackage ../pkgs/effectcraft { };
+  aiostreams-desktop = pkgs.callPackage ../pkgs/aiostreams-desktop { };
 in
 {
   imports = [
@@ -83,6 +84,7 @@ in
       signal-desktop
 
       # media
+      aiostreams-desktop
       mpv
       nicotine-plus
 
