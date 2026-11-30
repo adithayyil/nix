@@ -2,7 +2,6 @@
   pkgs,
   copyparty,
   sops-nix,
-  comin,
   ...
 }:
 
@@ -21,7 +20,6 @@
 
     copyparty.nixosModules.default
     sops-nix.nixosModules.sops
-    comin.nixosModules.comin
   ];
 
   nixpkgs.overlays = [ copyparty.overlays.default ];

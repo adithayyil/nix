@@ -1,5 +1,5 @@
 {
-  description = "NixOS + home-manager flake for think and meth";
+  description = "NixOS + home-manager flake for think, meth, and palace";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -100,6 +100,7 @@
       nixosConfigurations = {
         think = mkSystem "think";
         meth = mkSystem "meth";
+        palace = mkSystem "palace";
       };
 
       checks.${system} = {

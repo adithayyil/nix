@@ -1,6 +1,7 @@
 keys:
   - &meth age1kamap0drqtk458qat2jr03sma5l0k5lzlqsezqtzjhkd0azsc9lql5upk8
   - &think age1t6aywswz6kex9kgl9gvjd3z3d853wht6rlmv8rzyjdpq6gqvla3stehvp8
+  - &palace age1fwvqwfa8sg872vtz4xylm4jfs7pqashgjjlyxp29du4vc6tcpqzqjdcuc7
 
 creation_rules:
   - path_regex: secrets/meth\.yaml$
@@ -16,3 +17,8 @@ creation_rules:
       - age:
           - *meth
           - *think
+  - path_regex: secrets/comin\.yaml$
+    key_groups:
+      - age:
+          - *meth
+          - *palace

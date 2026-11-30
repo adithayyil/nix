@@ -1,49 +1,32 @@
-# nix
+# NixOS workstation & homelab
 
-My NixOS flake with multi-host support and standalone home-manager.
+My personal NixOS setup, managed from a single flake.
 
-## Hosts
+| Role | Hosts |
+| --- | --- |
+| Daily workstation | [`think`](hosts/think) |
+| Home servers | [`meth`](hosts/meth), [`palace`](hosts/palace) |
 
-- **think**: desktop
-- **meth**: server
+## Quick reference
 
-## Structure
-
-```
-~/nix/
-├── flake.nix            # Flake entry point
-├── justfile             # Task automation
-├── hosts/               # Per-host configs
-├── common/              # Shared across all hosts
-├── profiles/            # Role-based (desktop, server)
-├── programs/            # System programs
-├── pkgs/                # Custom packages
-└── home/                # Home-manager (standalone, user-level)
+```sh
+just          # apply system and home on think
+just switch   # apply only the NixOS configuration
+just home     # apply only the Home Manager configuration
+just test     # try a system change without making it the boot default
+just fmt      # format Nix files
+just lint     # check the flake
 ```
 
-## Usage
+For servers enrolled in [comin](https://github.com/nlewo/comin), pushing to
+Codeberg `main` is a deploy. Check the result on Codeberg or in the server’s
+journal with `sudo journalctl -u comin`.
 
-### Desktop
-```bash
-just                # Rebuild system + HM 
-just switch         # System only
-just home           # HM only
-just upgrade        # Update flake + rebuild
-```
+## Where to make changes
 
-### Server
-
-self deployment via comin.
-reports pass/fail to the commit status
-
-### Secrets
-```bash
-sops secrets/meth.yaml     # Edit meth's encrypted secrets (age keys required)
-just rekey                 # Verify the files match .sops.yaml recipients
-just hooks                 # Block commits that would need `sops updatekeys`
-```
-
-**Age keys**:
-- Desktop: `~/.config/sops/age/keys.txt`
-- Server: `/var/lib/sops-nix/key.txt`
-
+- [`hosts/`](hosts) selects what runs on each machine, using shared modules
+  from [`common/`](common) and [`profiles/`](profiles).
+- [`home/`](home) owns the workstation’s user environment, from Sway bindings
+  to shell tools. [`pkgs/`](pkgs) holds custom builds and package overrides.
+- [`flake.lock`](flake.lock) pins dependencies. [`secrets/`](secrets) holds
+  SOPS-encrypted secrets, decrypted at runtime on the hosts that need them.
