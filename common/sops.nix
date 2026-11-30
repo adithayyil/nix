@@ -1,7 +1,6 @@
 { config, ... }:
 
 {
-  # both hosts fetch the private flake inputs
   sops.secrets."github/ragtag-token".sopsFile = ../secrets/shared.yaml;
 
   sops.templates."access-tokens" = {
