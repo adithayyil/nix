@@ -99,6 +99,7 @@ in
       prismlauncher
 
       # utils
+      chromium
       localsend
       qbittorrent
       android-tools
