@@ -14,7 +14,6 @@
     ./comin.nix
     ./uptime-kuma.nix
     ./aiostreams.nix
-    ./dense.nix
     ./hermes.nix
   ];
 }

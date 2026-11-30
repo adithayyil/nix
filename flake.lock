@@ -41,26 +41,6 @@
         "type": "github"
       }
     },
-    "dense": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1787450060,
-        "narHash": "sha256-501GPVfwGLbK2yEGOnRzT9H03Dq2m2vZ5JdjoDCCo3Q=",
-        "ref": "refs/heads/main",
-        "rev": "1e6bff141673dd61a2a07f9dcec9961e38ead052",
-        "revCount": 43,
-        "type": "git",
-        "url": "https://github.com/adithayyil/dense.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/adithayyil/dense.git"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -465,7 +445,6 @@
       "inputs": {
         "comin": "comin",
         "copyparty": "copyparty",
-        "dense": "dense",
         "flipp-mcp": "flipp-mcp",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
