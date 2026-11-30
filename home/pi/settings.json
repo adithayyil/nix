@@ -1,5 +1,5 @@
 {
-  "defaultProvider": "opencode-go",
+  "defaultProvider": "openai",
   "defaultTools": [
     "read",
     "bash",
@@ -21,14 +21,14 @@
   "editorPaddingX": 3,
   "tuiMode": "fullscreen",
   "theme": "light",
-  "defaultModel": "deepseek-v4.1-flash",
+  "defaultModel": "gpt-6.2-sol",
   "fullscreenScrollbar": "auto",
   "hideThinkingBlock": true,
   "observational-memory": {
     "model": {
-      "provider": "opencode-go",
-      "id": "glm-5.3-flash",
-      "thinking": "off"
+      "provider": "openai",
+      "id": "gpt-6-luna",
+      "thinking": "low"
     },
     "observeAfterTokens": 20000,
     "reflectAfterTokens": 40000,
