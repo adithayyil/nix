@@ -5,15 +5,17 @@ My personal NixOS setup, managed from a single flake.
 | Role | Hosts |
 | --- | --- |
 | Daily workstation | [`think`](hosts/think) |
+| Handheld gaming | [`deck`](hosts/deck) |
 | Home servers | [`meth`](hosts/meth), [`palace`](hosts/palace) |
 
 ## Quick reference
 
 ```sh
-just          # apply system and home on think
-just switch   # apply only the NixOS configuration
-just home     # apply only the Home Manager configuration
-just test     # try a system change without making it the boot default
+just          # apply NixOS and Home Manager
+just switch   # apply NixOS on the current host
+just home     # apply Home Manager
+just boot     # stage NixOS for the next boot
+just test     # try a change without making it the boot default
 just fmt      # format Nix files
 just lint     # check the flake
 ```

@@ -1,0 +1,53 @@
+{ pkgs, ... }:
+
+{
+  imports = [
+    ./hardware.nix
+    ../../common/nix.nix
+    ../../common/users.nix
+    ../../programs/firefox.nix
+  ];
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.hostName = "deck";
+  networking.networkmanager.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    git
+    just
+  ];
+
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+  services.desktopManager.plasma6.enable = true;
+
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  jovian.devices.steamdeck.enable = true;
+  jovian.steam.enable = true;
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  users.users.adi.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJYkPcQG2XL0Z1NASAK+0cKVp3NJ4MUV72jNO7rSmMC adi-steamdeck"
+  ];
+
+  # DO NOT CHANGE
+  system.stateVersion = "26.05";
+}

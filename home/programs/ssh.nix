@@ -24,6 +24,20 @@
         IdentityFile = "~/.ssh/meth";
       };
 
+      "deck" = {
+        HostName = "10.0.0.151";
+        User = "adi";
+        IdentityFile = "~/.ssh/steamdeck";
+        IdentitiesOnly = "yes";
+      };
+
+      "palace palace.local" = {
+        HostName = "palace.local";
+        User = "adi";
+        IdentityFile = "~/.ssh/palace";
+        IdentitiesOnly = "yes";
+      };
+
       "github.com" = {
         IdentityFile = "~/.ssh/github";
       };

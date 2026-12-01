@@ -1,9 +1,16 @@
 {
-  description = "NixOS + home-manager flake for think, meth, and palace";
+  description = "NixOS + home-manager flake for think, meth, palace, and deck";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.05";
+
+    # Jovian tracks unstable independently of the workstation and servers.
+    nixpkgs-deck.url = "github:NixOS/nixpkgs/nixos-unstable";
+    jovian = {
+      url = "github:Jovian-Experiments/Jovian-NixOS";
+      inputs.nixpkgs.follows = "nixpkgs-deck";
+    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -95,6 +102,13 @@
         think = mkSystem "think";
         meth = mkSystem "meth";
         palace = mkSystem "palace";
+        deck = inputs.nixpkgs-deck.lib.nixosSystem {
+          inherit system;
+          modules = [
+            ./hosts/deck/configuration.nix
+            inputs.jovian.nixosModules.default
+          ];
+        };
       };
 
       checks.${system} = {

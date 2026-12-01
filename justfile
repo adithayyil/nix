@@ -3,7 +3,7 @@ default: all
 
 # Rebuild system only
 switch:
-    nh os switch
+    nh os switch .
 
 # Rebuild home only
 home:
@@ -12,16 +12,20 @@ home:
 # Rebuild both system and home
 all: switch home
 
+# Stage the system configuration for the next boot
+boot:
+    nh os boot .
+
 # Test without switching boot
 test:
-    sudo nixos-rebuild test --flake .
+    nh os test .
 
-# Update flake inputs
-update:
-    nix flake update
+# Update one flake input
+update input:
+    nix flake update {{quote(input)}}
 
-# Update flake and rebuild both
-upgrade: update all
+# Update one input and rebuild both
+upgrade input: (update input) all
 
 # Rollback to previous
 rollback:
@@ -52,6 +56,6 @@ aod:
     aod
 
 # Build config for a host
-build host="meth":
-    nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel
+build host:
+    nh os build --hostname {{quote(host)}} --out-link ./result .
 
