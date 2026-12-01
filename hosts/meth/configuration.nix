@@ -8,6 +8,7 @@
 {
   imports = [
     ./hardware.nix
+    ./wifi-recovery.nix
 
     ../../common/boot.nix
     ../../common/networking.nix
