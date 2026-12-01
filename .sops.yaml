@@ -12,11 +12,6 @@ creation_rules:
     key_groups:
       - age:
           - *think
-  - path_regex: secrets/shared\.yaml$
-    key_groups:
-      - age:
-          - *meth
-          - *think
   - path_regex: secrets/comin\.yaml$
     key_groups:
       - age:

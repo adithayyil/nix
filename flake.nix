@@ -39,12 +39,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Private inputs authenticate via modules/base/private-inputs.nix.
-    ragtag = {
-      url = "github:adithayyil/ragtag";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Pinned rev deliberately: hermes is Tier 2 on NixOS and comin auto-deploys
     # meth, so upstream main must not reach the server unvetted.
     hermes-agent = {
@@ -124,7 +118,7 @@
         inherit pkgs;
         extraSpecialArgs = { inherit pkgs-stable; };
         modules = [
-          inputs.nvf.homeManagerModules.default
+          inputs.nvf.homeModules.default
           inputs.sops-nix.homeManagerModules.default
           ./home
         ];
