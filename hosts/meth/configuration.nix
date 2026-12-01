@@ -1,7 +1,6 @@
 {
+  inputs,
   pkgs,
-  copyparty,
-  sops-nix,
   ...
 }:
 
@@ -10,20 +9,19 @@
     ./hardware.nix
     ./wifi-recovery.nix
 
-    ../../common/boot.nix
-    ../../common/networking.nix
-    ../../common/users.nix
-    ../../common/fonts.nix
-    ../../common/nix.nix
+    ../../modules/base/boot.nix
+    ../../modules/base/networking.nix
+    ../../modules/base/users.nix
+    ../../modules/base/fonts.nix
+    ../../modules/base/nix.nix
 
-    ../../profiles/server
-    ../../common/sops.nix
+    ./services
+    ../../modules/base/private-inputs.nix
 
-    copyparty.nixosModules.default
-    sops-nix.nixosModules.sops
+    inputs.sops-nix.nixosModules.sops
+
+    ../../modules/services/ragtag.nix
   ];
-
-  nixpkgs.overlays = [ copyparty.overlays.default ];
 
   sops = {
     defaultSopsFile = ../../secrets/meth.yaml;

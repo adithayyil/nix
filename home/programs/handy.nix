@@ -9,7 +9,7 @@ let
 
   # Seed only — Handy rewrites this store, so home-manager can't own it after
   # first run. handy_keys reads evdev directly (push-to-talk on Wayland) and
-  # needs `input` + /dev/uinput (profiles/desktop/udev.nix).
+  # needs `input` + /dev/uinput (hosts/think/udev.nix).
   seed = pkgs.writeText "handy-settings_store.json" (
     builtins.toJSON {
       settings = {

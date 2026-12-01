@@ -1,8 +1,8 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
-  hermes-agent,
   ...
 }:
 
@@ -15,7 +15,7 @@ let
   '';
 in
 {
-  imports = [ hermes-agent.nixosModules.default ];
+  imports = [ inputs.hermes-agent.nixosModules.default ];
 
   sops.secrets."hermes/env" = { };
 

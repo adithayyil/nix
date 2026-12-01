@@ -1,8 +1,8 @@
-{ comin, ... }:
+{ inputs, ... }:
 
 {
   imports = [
-    comin.nixosModules.comin
+    inputs.comin.nixosModules.comin
     ./comin-status.nix
   ];
 

@@ -39,7 +39,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Private inputs authenticate via common/sops.nix access-tokens.
+    # Private inputs authenticate via modules/base/private-inputs.nix.
     ragtag = {
       url = "github:adithayyil/ragtag";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -73,43 +73,28 @@
         inherit system;
         config.allowUnfree = true;
       };
-
-      mkSystem =
-        host:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = {
-            inherit (inputs)
-              copyparty
-              sops-nix
-              comin
-              flipp-mcp
-              ragtag
-              hermes-agent
-              ;
-            hostname = host;
-          };
-          modules = [
-            ./hosts/${host}/configuration.nix
-            ./modules/ragtag.nix
-          ];
-        };
     in
     {
       formatter.${system} = pkgs.nixfmt;
 
-      nixosConfigurations = {
-        think = mkSystem "think";
-        meth = mkSystem "meth";
-        palace = mkSystem "palace";
-        deck = inputs.nixpkgs-deck.lib.nixosSystem {
-          inherit system;
-          modules = [
-            ./hosts/deck/configuration.nix
-            inputs.jovian.nixosModules.default
-          ];
-        };
-      };
+      nixosConfigurations =
+        builtins.mapAttrs
+          (
+            name: pkgsInput:
+            pkgsInput.lib.nixosSystem {
+              specialArgs = { inherit inputs; };
+              modules = [
+                ./hosts/${name}/configuration.nix
+                { networking.hostName = name; }
+              ];
+            }
+          )
+          {
+            think = nixpkgs;
+            meth = nixpkgs;
+            palace = nixpkgs;
+            deck = inputs.nixpkgs-deck;
+          };
 
       checks.${system} = {
         home = self.homeConfigurations."adi@think".activationPackage;

@@ -1,16 +1,16 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
-  ragtag,
   ...
 }:
 
 let
   cfg = config.services.ragtag;
   system = pkgs.stdenv.hostPlatform.system;
-  ragtagPkg = ragtag.packages.${system}.default;
-  llamaRpcPkg = ragtag.packages.${system}.llama-cpp-rpc;
+  ragtagPkg = inputs.ragtag.packages.${system}.default;
+  llamaRpcPkg = inputs.ragtag.packages.${system}.llama-cpp-rpc;
   portOf = addr: lib.toInt (lib.last (lib.splitString ":" addr));
 in
 {

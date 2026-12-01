@@ -1,20 +1,20 @@
-{ lib, sops-nix, ... }:
+{ inputs, lib, ... }:
 
 {
   imports = [
     ./hardware.nix
 
-    ../../common/boot.nix
-    ../../common/networking.nix
-    ../../common/users.nix
-    ../../common/nix.nix
+    ../../modules/base/boot.nix
+    ../../modules/base/networking.nix
+    ../../modules/base/users.nix
+    ../../modules/base/nix.nix
 
-    ../../profiles/server/avahi.nix
-    ../../profiles/server/comin.nix
-    ../../profiles/server/power.nix
-    ../../profiles/server/sudo.nix
+    ../../modules/services/avahi.nix
+    ../../modules/services/comin.nix
+    ../../modules/base/always-on.nix
+    ../../modules/base/passwordless-sudo.nix
 
-    sops-nix.nixosModules.sops
+    inputs.sops-nix.nixosModules.sops
   ];
 
   fileSystems."/boot".options = lib.mkForce [ "umask=0077" ];

@@ -1,7 +1,7 @@
 {
   config,
+  inputs,
   pkgs,
-  sops-nix,
   ...
 }:
 
@@ -22,19 +22,28 @@ in
   imports = [
     ./hardware.nix
 
-    ../../common/boot.nix
-    ../../common/networking.nix
-    ../../common/users.nix
-    ../../common/fonts.nix
-    ../../common/nix.nix
-    ../../common/sops.nix
+    ../../modules/base/boot.nix
+    ../../modules/base/networking.nix
+    ../../modules/base/users.nix
+    ../../modules/base/fonts.nix
+    ../../modules/base/nix.nix
+    ../../modules/base/private-inputs.nix
 
-    ../../profiles/desktop
+    ../../modules/desktop/sway.nix
+    ../../modules/desktop/greetd.nix
+    ./graphics.nix
+    ./power.nix
+    ./services.nix
+    ./udev.nix
 
-    ../../programs/firefox.nix
-    ../../programs/steam.nix
+    ../../modules/services/comet.nix
 
-    sops-nix.nixosModules.sops
+    ../../modules/desktop/firefox.nix
+    ../../modules/desktop/steam.nix
+
+    inputs.sops-nix.nixosModules.sops
+
+    ../../modules/services/ragtag.nix
   ];
 
   nix.settings.trusted-users = [ "adi" ];

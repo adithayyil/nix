@@ -1,17 +1,18 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
     ./hardware.nix
-    ../../common/nix.nix
-    ../../common/users.nix
-    ../../programs/firefox.nix
+    ../../modules/base/nix.nix
+    ../../modules/base/users.nix
+    ../../modules/desktop/firefox.nix
+
+    inputs.jovian.nixosModules.default
   ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "deck";
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/Toronto";

@@ -1,34 +1,28 @@
-# NixOS workstation & homelab
+# NixOS configuration
 
-My personal NixOS setup, managed from a single flake.
+Personal NixOS and Home Manager configuration for a workstation, a Steam Deck,
+and a homelab. Use it as a reference, not an installer: it depends on my
+hardware and credentials.
 
-| Role | Hosts |
+| Host | Role |
 | --- | --- |
-| Daily workstation | [`think`](hosts/think) |
-| Handheld gaming | [`deck`](hosts/deck) |
-| Home servers | [`meth`](hosts/meth), [`palace`](hosts/palace) |
+| [`think`](hosts/think) | Sway workstation |
+| [`deck`](hosts/deck) | Steam Deck running Jovian |
+| [`meth`](hosts/meth), [`palace`](hosts/palace) | Home servers |
 
-## Quick reference
+## Apply changes
 
-```sh
-just          # apply NixOS and Home Manager
-just switch   # apply NixOS on the current host
-just home     # apply Home Manager
-just boot     # stage NixOS for the next boot
-just test     # try a change without making it the boot default
-just fmt      # format Nix files
-just lint     # check the flake
-```
+From the checkout on `think` or `deck`, run `just switch` to apply NixOS. On
+`think`, `just home` applies Home Manager and `just` applies both. See
+`just --list` for other recipes.
 
-For servers enrolled in [comin](https://github.com/nlewo/comin), pushing to
-Codeberg `main` is a deploy. Check the result on Codeberg or in the server’s
-journal with `sudo journalctl -u comin`.
+The servers build and deploy from Codeberg `main` with
+[comin](https://github.com/nlewo/comin). Check the commit status on Codeberg
+or run `sudo journalctl -u comin` on the server.
 
-## Where to make changes
+## Layout
 
-- [`hosts/`](hosts) selects what runs on each machine, using shared modules
-  from [`common/`](common) and [`profiles/`](profiles).
-- [`home/`](home) owns the workstation’s user environment, from Sway bindings
-  to shell tools. [`pkgs/`](pkgs) holds custom builds and package overrides.
-- [`flake.lock`](flake.lock) pins dependencies. [`secrets/`](secrets) holds
-  SOPS-encrypted secrets, decrypted at runtime on the hosts that need them.
+[`flake.nix`](flake.nix) wires the outputs. Each host in [`hosts/`](hosts)
+selects shared NixOS config from [`modules/`](modules). [`home/`](home) holds
+the standalone Home Manager config; [`pkgs/`](pkgs) holds package recipes and
+[`secrets/`](secrets) holds SOPS-encrypted files.

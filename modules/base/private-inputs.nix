@@ -1,7 +1,7 @@
 { config, ... }:
 
 {
-  sops.secrets."github/ragtag-token".sopsFile = ../secrets/shared.yaml;
+  sops.secrets."github/ragtag-token".sopsFile = ../../secrets/shared.yaml;
 
   sops.templates."access-tokens" = {
     path = "/etc/nix/access-tokens.conf";

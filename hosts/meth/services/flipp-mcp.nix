@@ -1,6 +1,6 @@
 {
+  inputs,
   pkgs,
-  flipp-mcp,
   ...
 }:
 
@@ -17,7 +17,9 @@
     };
 
     serviceConfig = {
-      ExecStart = "${flipp-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/flipp-mcp-remote";
+      ExecStart = "${
+        inputs.flipp-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default
+      }/bin/flipp-mcp-remote";
       DynamicUser = true;
       Restart = "always";
       RestartSec = 10;

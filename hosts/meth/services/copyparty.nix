@@ -1,6 +1,14 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 
 {
+  imports = [ inputs.copyparty.nixosModules.default ];
+  nixpkgs.overlays = [ inputs.copyparty.overlays.default ];
+
   sops.secrets."copyparty/adi".owner = "copyparty";
 
   services.copyparty = {
