@@ -20,6 +20,7 @@
   environment.systemPackages = with pkgs; [
     git
     just
+    protonup-qt
   ];
 
   services.desktopManager.plasma6.enable = true;
