@@ -19,10 +19,6 @@
     just
   ];
 
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-  };
   services.desktopManager.plasma6.enable = true;
 
   security.rtkit.enable = true;
@@ -34,7 +30,12 @@
   };
 
   jovian.devices.steamdeck.enable = true;
-  jovian.steam.enable = true;
+  jovian.steam = {
+    enable = true;
+    autoStart = true;
+    user = "adi";
+    desktopSession = "plasma";
+  };
 
   services.openssh = {
     enable = true;
