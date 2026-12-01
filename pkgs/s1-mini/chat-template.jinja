@@ -1,0 +1,9 @@
+{#- S1-mini needs its fixed system prompt and a control line on every request.
+    Handy's custom post-processing provider can only send one user message, so
+    both are baked in here and the last message is treated as the raw transcript.
+    Matches the upstream template's enable_thinking=false output. -#}
+{%- set transcript = messages[messages | length - 1].content -%}
+{{- '<|im_start|>system\nYou are a text normalizer for speech-to-text transcripts. The input begins with a control line specifying the styling, structure, and context settings; clean the transcript to match those settings and output only the cleaned text.<|im_end|>\n<|im_start|>user\n[Styling: semi-formal] [Structure: prose] [Context: general]\n' ~ transcript ~ '<|im_end|>\n' -}}
+{%- if add_generation_prompt -%}
+  {{- '<|im_start|>assistant\n<think>\n\n</think>\n\n' -}}
+{%- endif -%}

@@ -156,8 +156,8 @@ in
 
         "${mod}+Shift+a" = "exec ${config.home.homeDirectory}/.config/sway/audio_switcher.sh";
 
-        # Fallback toggle if Handy's evdev backend fails to init.
-        "${mod}+Shift+period" = "exec pkill -USR2 -f '^handy'";
+        # Fallback toggle (USR1 = with cleanup) if Handy's evdev backend fails to init.
+        "${mod}+Shift+period" = "exec pkill -USR1 -f '^handy'";
       };
 
       startup = [
