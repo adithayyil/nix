@@ -7,7 +7,7 @@ let
       pkgs.networkmanager
       pkgs.iputils
     ];
-    text = builtins.readFile ./wifi-recovery.sh;
+    text = builtins.readFile ../../scripts/wifi-recovery.sh;
   };
 in
 {
