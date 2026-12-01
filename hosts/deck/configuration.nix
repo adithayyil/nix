@@ -14,6 +14,8 @@
   networking.hostName = "deck";
   networking.networkmanager.enable = true;
 
+  time.timeZone = "America/Toronto";
+
   environment.systemPackages = with pkgs; [
     git
     just
