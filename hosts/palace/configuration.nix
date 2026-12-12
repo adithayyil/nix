@@ -19,7 +19,13 @@
 
   fileSystems."/boot".options = lib.mkForce [ "umask=0077" ];
 
-  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+  sops = {
+    age = {
+      keyFile = "/var/lib/sops-nix/key-pq.txt";
+      sshKeyPaths = [ ];
+    };
+    gnupg.sshKeyPaths = [ ];
+  };
 
   services.comin.exporter.listen_address = "127.0.0.1";
 

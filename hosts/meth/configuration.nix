@@ -22,7 +22,11 @@
 
   sops = {
     defaultSopsFile = ../../secrets/meth.yaml;
-    age.keyFile = "/var/lib/sops-nix/key.txt";
+    age = {
+      keyFile = "/var/lib/sops-nix/key-pq.txt";
+      sshKeyPaths = [ ];
+    };
+    gnupg.sshKeyPaths = [ ];
   };
 
   environment.systemPackages = with pkgs; [
