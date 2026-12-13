@@ -4,14 +4,16 @@
 }:
 
 let
-  meth = {
+  hybrid = {
     User = "adi";
-    IdentityFile = "~/.ssh/meth";
     IdentitiesOnly = "yes";
     KexAlgorithms = "mlkem768x25519-sha256";
     HostKeyAlgorithms = "ssh-mldsa44-ed25519";
     PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
     StrictHostKeyChecking = "yes";
+  };
+  meth = hybrid // {
+    IdentityFile = "~/.ssh/meth";
   };
 in
 {
@@ -36,11 +38,9 @@ in
         IdentitiesOnly = "yes";
       };
 
-      "palace palace.local" = {
+      "palace palace.local" = hybrid // {
         HostName = "palace.local";
-        User = "adi";
         IdentityFile = "~/.ssh/palace";
-        IdentitiesOnly = "yes";
       };
 
       "github.com" = {

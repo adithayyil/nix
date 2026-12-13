@@ -31,19 +31,20 @@
 
   services.openssh = {
     enable = true;
+    authorizedKeysInHomedir = false;
+
     settings = {
+      KexAlgorithms = [ "mlkem768x25519-sha256" ];
+      HostKeyAlgorithms = "ssh-mldsa44-ed25519";
+      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
+      AuthenticationMethods = "publickey";
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
     };
   };
 
-  users.users.adi.openssh.authorizedKeys = {
-    keyFiles = [ ./keys/adi-think.pub ];
-    keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINVPpRyXNY6Xbg6oe4PTGDwn/7CO8CoA7pZe3YZkJ0Kc adi@think-for-palace"
-    ];
-  };
+  users.users.adi.openssh.authorizedKeys.keyFiles = [ ./keys/adi-think.pub ];
 
   # DO NOT CHANGE
   system.stateVersion = "26.11";
