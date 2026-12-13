@@ -3,6 +3,17 @@
   ...
 }:
 
+let
+  meth = {
+    User = "adi";
+    IdentityFile = "~/.ssh/meth";
+    IdentitiesOnly = "yes";
+    KexAlgorithms = "mlkem768x25519-sha256";
+    HostKeyAlgorithms = "ssh-mldsa44-ed25519";
+    PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
+    StrictHostKeyChecking = "yes";
+  };
+in
 {
   programs.ssh = {
     enable = true;
@@ -11,18 +22,12 @@
     enableDefaultConfig = false;
 
     settings = {
-      "meth" = {
+      "meth" = meth // {
         HostName = "ssh.mangoes.win";
-        User = "adi";
-        IdentityFile = "~/.ssh/meth";
         ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
       };
 
-      "meth.local" = {
-        HostName = "meth.local";
-        User = "adi";
-        IdentityFile = "~/.ssh/meth";
-      };
+      "meth.local" = meth;
 
       "deck" = {
         HostName = "10.0.0.151";

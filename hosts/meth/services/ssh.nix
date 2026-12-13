@@ -3,8 +3,14 @@
 {
   services.openssh = {
     enable = true;
+    # Use only the declarative key list; leave the old file for rollback.
+    authorizedKeysInHomedir = false;
 
     settings = {
+      KexAlgorithms = [ "mlkem768x25519-sha256" ];
+      HostKeyAlgorithms = "ssh-mldsa44-ed25519";
+      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
+      AuthenticationMethods = "publickey";
       PasswordAuthentication = false;
       PermitRootLogin = "no";
       KbdInteractiveAuthentication = false;
