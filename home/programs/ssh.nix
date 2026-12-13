@@ -31,11 +31,9 @@ in
 
       "meth.local" = meth;
 
-      "deck" = {
+      "deck" = hybrid // {
         HostName = "10.0.0.151";
-        User = "adi";
         IdentityFile = "~/.ssh/steamdeck";
-        IdentitiesOnly = "yes";
       };
 
       "palace palace.local" = hybrid // {

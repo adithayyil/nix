@@ -43,15 +43,20 @@
 
   services.openssh = {
     enable = true;
+    authorizedKeysInHomedir = false;
+
     settings = {
+      KexAlgorithms = [ "mlkem768x25519-sha256" ];
+      HostKeyAlgorithms = "ssh-mldsa44-ed25519";
+      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
+      AuthenticationMethods = "publickey";
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
     };
   };
-  users.users.adi.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJYkPcQG2XL0Z1NASAK+0cKVp3NJ4MUV72jNO7rSmMC adi-steamdeck"
-  ];
+
+  users.users.adi.openssh.authorizedKeys.keyFiles = [ ./keys/adi-think.pub ];
 
   # DO NOT CHANGE
   system.stateVersion = "26.05";
