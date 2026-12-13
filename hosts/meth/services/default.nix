@@ -14,6 +14,5 @@
     ../../../modules/services/comin.nix
     ./uptime-kuma.nix
     ./aiostreams.nix
-    ./hermes.nix
   ];
 }

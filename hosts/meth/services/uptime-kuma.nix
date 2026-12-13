@@ -42,21 +42,10 @@ let
       url = "https://status.mangoes.win";
     }
     {
-      name = "hermes";
-      type = "http";
-      url = "http://127.0.0.1:9119/api/health";
-    }
-    {
       name = "ssh";
       type = "port";
       hostname = "127.0.0.1";
       port = 22;
-    }
-    {
-      name = "signal";
-      type = "port";
-      hostname = "127.0.0.1";
-      port = 8280;
     }
   ];
 
@@ -126,7 +115,9 @@ let
     UPDATE monitor SET active = 0 WHERE active = 1 AND (
       (name = 'watch script' AND url = 'https://watch.mangoes.win') OR
       (name = 'watch-server' AND url = 'http://127.0.0.1:8092/healthz') OR
-      (name = 'snapcast' AND hostname = '127.0.0.1' AND port = 1704)
+      (name = 'snapcast' AND hostname = '127.0.0.1' AND port = 1704) OR
+      (name = 'hermes' AND url = 'http://127.0.0.1:9119/api/health') OR
+      (name = 'signal' AND hostname = '127.0.0.1' AND port = 8280)
     );
     SELECT total_changes();
   '';
@@ -145,6 +136,7 @@ in
     after = [ "uptime-kuma.service" ];
     wants = [ "uptime-kuma.service" ];
     wantedBy = [ "multi-user.target" ];
+    restartTriggers = [ seedFile ];
     path = [
       pkgs.sqlite
       pkgs.curl

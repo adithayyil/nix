@@ -38,13 +38,6 @@
       url = "github:adithayyil/flipp-mcp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Pinned rev deliberately: hermes is Tier 2 on NixOS and comin auto-deploys
-    # meth, so upstream main must not reach the server unvetted.
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent/34e09bff7861f18b8d1c52bf787d55b2fe30d1d4";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
