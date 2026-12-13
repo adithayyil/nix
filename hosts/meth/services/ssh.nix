@@ -15,7 +15,7 @@
     ports = [ 22 ];
   };
 
-  users.users.adi.openssh.authorizedKeys.keyFiles = [ ../keys/adi-think-pq.pub ];
+  users.users.adi.openssh.authorizedKeys.keyFiles = [ ../keys/adi-think.pub ];
 
   services.fail2ban = {
     enable = true;
