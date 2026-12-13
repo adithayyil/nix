@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -22,16 +22,9 @@
 
     ../../modules/desktop/firefox.nix
     ../../modules/desktop/steam.nix
-
-    inputs.sops-nix.nixosModules.sops
   ];
 
   nix.settings.trusted-users = [ "adi" ];
-
-  sops = {
-    defaultSopsFile = ../../secrets/think.yaml;
-    age.keyFile = "/home/adi/.config/sops/age/keys.txt";
-  };
 
   environment.systemPackages = [ pkgs.sops ];
 

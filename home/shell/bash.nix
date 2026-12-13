@@ -1,7 +1,4 @@
-{
-  config,
-  ...
-}:
+{ config, ... }:
 
 {
   programs.bash = {
@@ -25,12 +22,6 @@
       bind 'set show-all-if-ambiguous on'
       export NPM_CONFIG_PREFIX="$HOME/.npm-global"
       export PATH="$HOME/.npm-global/bin:$PATH"
-
-      # sops-nix writes this 0400 dotenv; every shell needs it so the agent CLIs
-      # inherit the provider keys
-      if [ -r "${config.xdg.configHome}/agent.env" ]; then
-        . "${config.xdg.configHome}/agent.env"
-      fi
     '';
   };
 
