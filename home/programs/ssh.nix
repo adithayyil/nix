@@ -46,7 +46,9 @@ in
       };
 
       "codeberg.org" = {
-        IdentityFile = "~/.ssh/git";
+        IdentityFile = "~/.ssh/codeberg";
+        IdentitiesOnly = "yes";
+        PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
       };
 
       "git.uwaterloo.ca" = {
