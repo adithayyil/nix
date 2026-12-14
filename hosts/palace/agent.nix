@@ -36,6 +36,7 @@ in
 
       home.stateVersion = "26.11";
       home.packages = with pkgs; [
+        claude-code
         herdr
         git
         nodejs
