@@ -1,10 +1,7 @@
 { inputs, ... }:
 
 {
-  imports = [
-    inputs.comin.nixosModules.comin
-    ./comin-status.nix
-  ];
+  imports = [ inputs.comin.nixosModules.comin ];
 
   services.comin = {
     enable = true;
@@ -12,7 +9,7 @@
     remotes = [
       {
         name = "origin";
-        url = "https://codeberg.org/adithayyil/nix.git";
+        url = "https://github.com/adithayyil/nix.git";
         branches.main.name = "main";
       }
     ];

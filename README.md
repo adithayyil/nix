@@ -16,9 +16,8 @@ From the checkout on `think` or `deck`, run `just switch` to apply NixOS. On
 `think`, `just home` applies Home Manager and `just` applies both. See
 `just --list` for other recipes.
 
-The servers build and deploy from Codeberg `main` with
-[comin](https://github.com/nlewo/comin). Check the commit status on Codeberg
-or run `sudo journalctl -u comin` on the server.
+The servers deploy from GitHub `main` with [comin](https://github.com/nlewo/comin).
+Check deploy logs with `sudo journalctl -u comin` on the server.
 
 ## Layout
 
