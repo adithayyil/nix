@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -104,7 +105,7 @@ in
         "${mod}+Shift+r" = "reload";
         "${mod}+Shift+e" = "exec swaymsg exit";
         "${mod}+Escape" = "exec ${pkgs.swaylock-effects}/bin/swaylock -f";
-        "${mod}+p" = "exec ${terminal} -e tmux new -A -s pi 'pi'";
+        "${mod}+p" = "exec ${terminal} -e ${lib.getExe config.programs.herdr.package}";
 
         "${mod}+h" = "focus left";
         "${mod}+j" = "focus down";

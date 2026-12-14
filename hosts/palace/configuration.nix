@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware.nix
+    ./agent.nix
 
     ../../modules/base/boot.nix
     ../../modules/base/networking.nix

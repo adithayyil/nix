@@ -39,6 +39,7 @@ in
       "palace palace.local" = hybrid // {
         HostName = "palace.local";
         IdentityFile = "~/.ssh/palace";
+        ForwardAgent = "no";
       };
 
       "github.com" = {

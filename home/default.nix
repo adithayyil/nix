@@ -22,7 +22,7 @@ in
     ./programs/foot.nix
     ./programs/fuzzel.nix
     ./programs/handy.nix
-    ./programs/tmux.nix
+    ./programs/herdr.nix
     ./programs/mako.nix
     ./programs/git.nix
     ./programs/ssh.nix
