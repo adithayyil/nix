@@ -53,9 +53,11 @@ let
           ;;
       esac
 
-      credential="''${CREDENTIALS_DIRECTORY:-}/comin-github-token"
-      if [[ -z ''${CREDENTIALS_DIRECTORY:-} || ! -r $credential ]] ||
-         ! token=$(<"$credential") || [[ ! $token =~ ^[A-Za-z0-9._~-]+$ ]]; then
+      # Comin runs as root and manages its own restart after activation.
+      # Read the current secret for every report so rotation needn't restart it.
+      credential=${lib.escapeShellArg config.sops.secrets."github/status-token".path}
+      if [[ ! -r $credential ]] || ! token=$(<"$credential") ||
+         [[ ! $token =~ ^[A-Za-z0-9._~-]+$ ]]; then
         log warning "$context $sha: missing or invalid GitHub status credential"
         exit 0
       fi
@@ -84,7 +86,4 @@ in
     postBuildCommand = hook;
     postDeploymentCommand = hook;
   };
-  systemd.services.comin.serviceConfig.LoadCredential = [
-    "comin-github-token:${config.sops.secrets."github/status-token".path}"
-  ];
 }
