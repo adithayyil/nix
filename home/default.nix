@@ -12,6 +12,7 @@ let
   spotify = pkgs.callPackage ../pkgs/spotify { };
   space = pkgs.callPackage ../pkgs/space { };
   machine0 = pkgs.callPackage ../pkgs/machine0 { };
+  arena-cli = pkgs.callPackage ../pkgs/arena-cli { };
   open-code-review = pkgs.callPackage ../pkgs/open-code-review { };
   effectcraft = pkgs.callPackage ../pkgs/effectcraft { };
   aiostreams-desktop = pkgs.callPackage ../pkgs/aiostreams-desktop { };
@@ -118,6 +119,7 @@ in
       davinci
       space
       machine0
+      arena-cli
     ])
     ++ lib.mapAttrsToList (name: src: pkgs.writeShellScriptBin name (builtins.readFile src)) {
       "ff-ext" = ../scripts/ff-ext.sh;
