@@ -1,7 +1,10 @@
 { inputs, ... }:
 
 {
-  imports = [ inputs.comin.nixosModules.comin ];
+  imports = [
+    inputs.comin.nixosModules.comin
+    ./comin-status.nix
+  ];
 
   services.comin = {
     enable = true;
