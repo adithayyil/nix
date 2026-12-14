@@ -100,6 +100,7 @@ in
         "${mod}+Return" = "exec ${terminal}";
         "${mod}+w" = "kill";
         "${mod}+space" = "exec ${menu}";
+        "${mod}+e" = "exec thunar";
         "${mod}+Shift+r" = "reload";
         "${mod}+Shift+e" = "exec swaymsg exit";
         "${mod}+Escape" = "exec ${pkgs.swaylock-effects}/bin/swaylock -f";
