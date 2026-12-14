@@ -3,6 +3,7 @@
 let
   inherit (config.programs.herdr) package;
   piConfig = config.programs.pi-coding-agent.configDir;
+  p = import ../palette.nix;
 in
 {
   programs.herdr = {
@@ -22,9 +23,22 @@ in
         ];
       };
 
-      # Follow Foot's palette and show where the selected panes are running.
-      theme.name = "terminal";
+      theme = {
+        name = "rose-pine-dawn";
+        custom = {
+          # Use the darker Dawn ink for readable text on the active tab.
+          accent = "#${p.text}";
+          sidebar_bg = "#${p.surface}";
+          active_row_bg = "#${p.overlay}";
+          selection_bg = "#${p.highlightMed}";
+          surface0 = "#${p.base}";
+          overlay0 = "#${p.subtleMoon}";
+          subtext0 = "#${p.subtleMoon}";
+          mauve = "#${p.text}";
+        };
+      };
       ui = {
+        pane_outer_borders = false;
         status_indicators = "symbols";
         tab_bar_right = [ { type = "hostname"; } ];
         toast.delivery = "herdr";

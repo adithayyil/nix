@@ -29,6 +29,7 @@ in
 
   wayland.windowManager.sway = {
     enable = true;
+    systemd.variables = lib.mkOptionDefault [ "SSH_AUTH_SOCK" ];
     config = {
       modifier = mod;
       inherit terminal menu;
@@ -165,7 +166,6 @@ in
       startup = [
         { command = "mako"; }
         { command = "waybar"; }
-        { command = "swayidle"; }
         { command = "handy --start-hidden"; }
       ];
     };

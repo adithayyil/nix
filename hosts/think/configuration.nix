@@ -27,6 +27,7 @@
   nix.settings.trusted-users = [ "adi" ];
 
   environment.systemPackages = [ pkgs.sops ];
+  programs.ssh.startAgent = true;
 
   networking.firewall = {
     # for localsend
