@@ -1,12 +1,10 @@
-{ ... }:
-
 {
-  # advertise this host over mDNS (<hostname>.local) so LAN clients can reach it without a fixed IP
+  # Advertise this host as <hostname>.local on the LAN.
   services.avahi = {
     enable = true;
-    publish = {
-      enable = true;
-      addresses = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
     };
   };
 }

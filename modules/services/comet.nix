@@ -4,7 +4,7 @@
   virtualisation.oci-containers = {
     backend = "podman";
     containers.comet = {
-      image = "docker.io/g0ldyy/comet:latest";
+      image = "docker.io/g0ldyy/comet@sha256:3dcb2b1802bcc45ea9c1f1206088985baa88a8321ab3cb3408976356bfa8bbb3";
       ports = [ "127.0.0.1:8000:8000" ]; # public access via cloudflare tunnel, not the firewall
       volumes = [ "/var/lib/comet:/app/data" ];
       environment = {
