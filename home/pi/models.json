@@ -1,32 +1,5 @@
 {
   "providers": {
-    "think-local": {
-      "baseUrl": "http://127.0.0.1:18947/v1",
-      "api": "openai-completions",
-      "apiKey": "local",
-      "models": [
-        {
-          "id": "qwen4-35b-a3b",
-          "name": "Qwen4 35B A3B (think)",
-          "reasoning": true,
-          "input": ["text"],
-          "contextWindow": 16384,
-          "maxTokens": 2048,
-          "thinkingLevelMap": {
-            "off": "off",
-            "minimal": null,
-            "medium": null,
-            "xhigh": "xhigh"
-          },
-          "compat": {
-            "maxTokensField": "max_tokens",
-            "supportsReasoningEffort": true,
-            "thinkingFormat": "openai",
-            "thinkingTokenBudgetField": "thinking_budget_tokens"
-          }
-        }
-      ]
-    },
     "openai": {
       "models": [
         {

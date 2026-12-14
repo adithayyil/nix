@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 let
   user = "agent";
@@ -15,6 +15,8 @@ let
   piHook = "${pkgs.herdr}/share/herdr/integrations/pi/herdr-agent-state.ts";
 in
 {
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
+
   users.groups.${user} = { };
   users.users.${user} = {
     isNormalUser = true;
@@ -22,12 +24,23 @@ in
     inherit home;
     linger = true;
     openssh.authorizedKeys.keyFiles = [ ./keys/adi-think.pub ];
-    packages = with pkgs; [
-      herdr
-      pi-coding-agent
-      git
-      nodejs
-    ];
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    backupFileExtension = "pre-home-manager";
+
+    users.${user} = {
+      imports = [ ../../home/programs/pi.nix ];
+
+      home.stateVersion = "26.11";
+      home.packages = with pkgs; [
+        herdr
+        git
+        nodejs
+      ];
+    };
   };
 
   # Herdr connects using non-interactive SSH commands. Give those commands the

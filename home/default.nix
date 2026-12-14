@@ -29,6 +29,7 @@ in
     ./programs/neovim.nix
     ./programs/opencode.nix
     ./programs/pi.nix
+    ./programs/qwen4.nix
     ./programs/zathura.nix
     ./programs/kanshi.nix
     ./shell/bash.nix
