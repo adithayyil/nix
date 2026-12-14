@@ -3,7 +3,6 @@
 # recipients, since that only surfaces as a failed activation on the next push
 set -euo pipefail
 
-staged=$(git diff --cached --name-only --diff-filter=ACM -- .sops.yaml secrets/)
-[ -n "$staged" ] || exit 0
+git diff --cached --quiet -- .sops.yaml secrets/ && exit 0
 
-exec "${0%/*}/../scripts/sops-check.sh"
+exec "${0%/*}/../scripts/sops-check.sh" --staged
