@@ -32,7 +32,11 @@ in
     backupFileExtension = "pre-home-manager";
 
     users.${user} = {
-      imports = [ ../../home/programs/pi.nix ];
+      imports = [
+        inputs.nvf.homeModules.default
+        ../../home/programs/neovim.nix
+        ../../home/programs/pi.nix
+      ];
 
       home.stateVersion = "26.11";
       home.packages = with pkgs; [
