@@ -7,6 +7,7 @@ let
   hybrid = {
     User = "adi";
     IdentitiesOnly = "yes";
+    AddKeysToAgent = "yes";
     KexAlgorithms = "mlkem768x25519-sha256";
     HostKeyAlgorithms = "ssh-mldsa44-ed25519";
     PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
