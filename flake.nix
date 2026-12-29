@@ -64,6 +64,11 @@
     {
       formatter.${system} = pkgs.nixfmt;
 
+      # standalone installs, e.g. on a Mac: nix profile install <repo>#watch
+      packages = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (s: {
+        watch = nixpkgs.legacyPackages.${s}.callPackage ./pkgs/watch { };
+      });
+
       nixosConfigurations =
         builtins.mapAttrs
           (

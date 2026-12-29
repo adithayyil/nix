@@ -16,6 +16,7 @@ let
   open-code-review = pkgs.callPackage ../pkgs/open-code-review { };
   effectcraft = pkgs.callPackage ../pkgs/effectcraft { };
   aiostreams-desktop = pkgs.callPackage ../pkgs/aiostreams-desktop { };
+  watch = pkgs.callPackage ../pkgs/watch { };
 in
 {
   imports = [
@@ -86,6 +87,7 @@ in
 
       # media
       aiostreams-desktop
+      watch
       mpv
       nicotine-plus
 
