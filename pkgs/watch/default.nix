@@ -8,7 +8,6 @@
   jq,
   fzf,
   gawk,
-  gnugrep,
   mpv,
   ffmpeg-headless,
   ffsubsync,
@@ -16,10 +15,10 @@
 }:
 
 let
-  subscore = writers.writePython3Bin "watch-subscore" {
+  subsync = writers.writePython3Bin "watch-subsync" {
     libraries = [ python3Packages.numpy ];
     flakeIgnore = [ "E501" ];
-  } (builtins.readFile ./subscore.py);
+  } (builtins.readFile ./subsync.py);
 in
 writeShellApplication {
   name = "watch";
@@ -29,17 +28,17 @@ writeShellApplication {
     jq
     fzf
     gawk
-    gnugrep
     mpv
     ffmpeg-headless
     ffsubsync
     socat
-    subscore
+    subsync
   ];
+  runtimeEnv.WATCH_PROGRESS_LUA = "${./progress.lua}";
   text = builtins.readFile ./watch.sh;
 
   meta = {
-    description = "Pick a film or episode from a Stremio addon and play it in mpv with synced English subtitles";
+    description = "watch it! anything!";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
     mainProgram = "watch";
